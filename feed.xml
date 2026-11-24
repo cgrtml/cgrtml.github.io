@@ -7,7 +7,14 @@
     <atom:link href="https://cagritemel.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on explainable AI, AI safety, Chain-of-Thought reasoning, and building trustworthy AI products.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 06 Oct 2026 18:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 24 Nov 2026 21:15:00 GMT</lastBuildDate>
+    <item>
+      <title>I Built a Read-Only Map of What an AI Agent Can Reach by Identity. I Need Two Teams to Run It.</title>
+      <link>https://cagritemel.com/blog/what-an-ai-agent-can-reach-by-identity.html</link>
+      <guid isPermaLink="true">https://cagritemel.com/blog/what-an-ai-agent-can-reach-by-identity.html</guid>
+      <pubDate>Tue, 24 Nov 2026 21:15:00 GMT</pubDate>
+      <description>An AI agent on an internet-facing host, running under a shared administrative identity, can reach network-isolated hosts without the firewall ever seeing it. A read-only tool that computes each agent's blast radius from exports a team already has, as a deterministic closure with the chain of evidence for every reached host, the counterfactual when the shared identity is split, and no language model anywhere in the computation. What I have, what I do not have, and the ask: two organisations to run it on their own machine over two weeks.</description>
+    </item>
     <item>
       <title>I Measured an Agent Gate Without a Model in the Loop. Here Is What It Catches, and What It Costs.</title>
       <link>https://cagritemel.com/blog/agent-gate-measured-without-a-model.html</link>

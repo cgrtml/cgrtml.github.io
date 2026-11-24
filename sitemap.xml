@@ -58,6 +58,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cagritemel.com/blog/what-an-ai-agent-can-reach-by-identity.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cagritemel.com/blog/what-an-ai-agent-can-reach-by-identity.html"/>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
     <loc>https://cagritemel.com/blog/agent-gate-measured-without-a-model.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://cagritemel.com/blog/agent-gate-measured-without-a-model.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://cagritemel.com/tr/blog/ajan-kapisini-modelsiz-olctum.html"/>
