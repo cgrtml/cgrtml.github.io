@@ -95,14 +95,29 @@
             <div class="tags"><span class="tag">neural trees</span><span class="tag">robustness</span></div>
           </div>
           <div class="card">
-            <h3>Applied LLM Systems (PropTech / LegalTech)</h3>
-            <p>Retrieval-grounded, compliance-aware LLM systems with citation-backed explanations and jurisdiction-aware safety guardrails.</p>
-            <div class="tags"><span class="tag">RAG</span><span class="tag">guardrails</span></div>
+            <h3>Security of LLM Agents</h3>
+            <p>Defenses against prompt injection for agents that call real tools: gating each call by where its arguments came from, measured against a public benchmark with the utility cost reported next to the security number.</p>
+            <div class="tags"><span class="tag">prompt injection</span><span class="tag">agent security</span></div>
+          </div>
+          <div class="card">
+            <h3>Applied LLM Systems</h3>
+            <p>Retrieval-grounded LLM systems with cited answers and an evaluation harness that measures retrieval quality on the production path.</p>
+            <div class="tags"><span class="tag">RAG</span><span class="tag">evaluation</span></div>
           </div>
         </div>
 
         <h2 style="margin-top:48px;">Selected Projects</h2>
         <ul class="entry-list">
+          <li class="entry">
+            <div class="year">2026&ndash;</div>
+            <div>
+              <p class="title">reasongate: Provenance-Based Tool-Call Gate for LLM Agents</p>
+              <p class="meta">Research &middot; open source (PyPI, Apache-2.0) &middot; <a href="https://doi.org/10.5281/zenodo.23178080" target="_blank" rel="noopener">Zenodo preprint</a></p>
+              <p class="desc">A zero-dependency, model-agnostic gate that checks where every argument of an agent's tool call came from before the call runs. It returns allow, flag or block with an audit record. Replaying AgentDojo's ground-truth hijacks with no model in the loop, argument taint cut attack success from 95.6% to 3.1% across 609 task pairs; About 66% of benign tasks still complete at that setting. That cost is reported next to the security number. On the NotInject over-defense benchmark it raised no false positives. Two fixes to the AgentDojo harness came out of the experiments.</p>
+              <div class="links"><a href="https://github.com/cgrtml/reasongate" target="_blank" rel="noopener">Code</a><a href="https://doi.org/10.5281/zenodo.23178080" target="_blank" rel="noopener">Preprint</a></div>
+              <div class="tags"><span class="tag">prompt injection</span><span class="tag">LLM agents</span><span class="tag">AgentDojo</span></div>
+            </div>
+          </li>
           <li class="entry">
             <div class="year">2026&ndash;</div>
             <div>
@@ -118,7 +133,7 @@
             <div>
               <p class="title">Vardenus: AI-driven PropTech &amp; LegalTech Platform</p>
               <p class="meta">Co-Founder &amp; CTO, Hezarfen LLC · <a href="https://www.vardenus.com" target="_blank" rel="noopener">vardenus.com</a></p>
-              <p class="desc">Leading the technical vision for an AI-driven rental platform that connects landlords, tenants, and contractors: an LLM and retrieval mediation module giving citation-grounded, jurisdiction-aware guidance; compliance-aware safety guardrails; and scalable cloud and MLOps infrastructure. Tokenized ownership and escrow-automation workflows were designed and built.</p>
+              <p class="desc">A multi-sided rental platform connecting landlords, tenants and contractors (Next.js, AWS Lambda, MongoDB, Stripe Connect). My work: 28 merged pull requests across listing moderation, lease contracts, payments, scoring and subscription invoicing, plus security fixes in production APIs (an unauthenticated endpoint that returned live one-time codes, a direct-link bypass that exposed rejected listings and a payment endpoint with no ownership check).</p>
               <div class="links"><a href="https://www.vardenus.com" target="_blank" rel="noopener">vardenus.com</a></div>
               <div class="tags"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">PropTech</span><span class="tag">blockchain</span></div>
             </div>
@@ -128,7 +143,7 @@
             <div>
               <p class="title">OrthoAtlas: Clinical RAG Assistant for Orthodontics</p>
               <p class="meta">Creator · <a href="https://orthoatlas.ai" target="_blank" rel="noopener">orthoatlas.ai</a> · production retrieval-augmented LLM system, evaluated in a Q1 journal</p>
-              <p class="desc">A retrieval-augmented assistant for orthodontics and dentistry that grounds every answer in clinical sources to minimize hallucination, with a case-analysis workflow and a clinician-in-the-loop design: the tool supports the decision, the clinician makes it. Built on Render, Supabase, Qdrant vector search, and Voyage AI embeddings, and available in Turkish and English. The system was evaluated under the name <strong>AlimGPT</strong> in a blinded comparison against GPT-4o, Gemini, and Llama, published in <em>Dentistry Journal</em>.</p>
+              <p class="desc">A retrieval-augmented assistant for orthodontics and dentistry that grounds every answer in clinical sources to minimize hallucination, with a case-analysis workflow and a clinician-in-the-loop design: the tool supports the decision, the clinician makes it. Built on Render, Supabase, Qdrant vector search and Voyage AI embeddings, and available in Turkish and English. An earlier GPT-4 Turbo version of the assistant, <strong>AlimGPT</strong>, built by our clinical lead, was evaluated in a blinded comparison against GPT-4o, Gemini and Llama published in <em>Dentistry Journal</em>; I co-authored the study and built OrthoAtlas afterwards as its sole engineer.</p>
               <div class="links"><a href="https://orthoatlas.ai" target="_blank" rel="noopener">orthoatlas.ai</a><a href="https://doi.org/10.3390/dj14040219" target="_blank" rel="noopener">Evaluation paper</a></div>
               <div class="tags"><span class="tag">RAG</span><span class="tag">clinical AI</span><span class="tag">vector search</span><span class="tag">evaluation</span></div>
             </div>

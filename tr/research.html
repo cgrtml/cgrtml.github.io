@@ -95,14 +95,29 @@
             <div class="tags"><span class="tag">neural trees</span><span class="tag">dayanıklılık</span></div>
           </div>
           <div class="card">
-            <h3>Uygulamalı LLM Sistemleri (PropTech / LegalTech)</h3>
-            <p>Atıfla desteklenen açıklamalar ve yargı yetkisine duyarlı güvenlik korumaları içeren, kaynağa dayalı ve uyumluluk farkındalıklı LLM sistemleri.</p>
-            <div class="tags"><span class="tag">RAG</span><span class="tag">guardrails</span></div>
+            <h3>LLM Ajanlarının Güvenliği</h3>
+            <p>Gerçek araç çağıran ajanlar için prompt injection savunmaları: her çağrıyı argümanlarının nereden geldiğine göre denetlemek; açık bir kıyaslama setinde ölçmek ve fayda maliyetini güvenlik sayısının yanında raporlamak.</p>
+            <div class="tags"><span class="tag">prompt injection</span><span class="tag">ajan güvenliği</span></div>
+          </div>
+          <div class="card">
+            <h3>Uygulamalı LLM Sistemleri</h3>
+            <p>Yanıtlarını kaynak göstererek veren, kaynağa dayalı LLM sistemleri ve geri getirim kalitesini canlı yol üzerinde ölçen bir değerlendirme düzeneği.</p>
+            <div class="tags"><span class="tag">RAG</span><span class="tag">değerlendirme</span></div>
           </div>
         </div>
 
         <h2 style="margin-top:48px;">Seçilmiş Projeler</h2>
         <ul class="entry-list">
+          <li class="entry">
+            <div class="year">2026&ndash;</div>
+            <div>
+              <p class="title">reasongate: LLM Ajanları için Köken Tabanlı Araç Çağrısı Kapısı</p>
+              <p class="meta">Araştırma &middot; açık kaynak (PyPI, Apache-2.0) &middot; <a href="https://doi.org/10.5281/zenodo.23178080" target="_blank" rel="noopener">Zenodo ön baskı</a></p>
+              <p class="desc">Bir ajanın araç çağrısındaki her argümanın nereden geldiğini çağrı çalışmadan önce denetleyen, bağımlılıksız ve modelden bağımsız bir kapı; her karar için izin ver, işaretle ya da engelle yanıtını bir denetim kaydıyla döndürüyor. AgentDojo'nun gerçek ele geçirme senaryoları döngüde model olmadan yeniden oynatıldığında, argüman lekelenmesi saldırı başarısını 609 görev çiftinde %95.6'dan %3.1'e indirdi; bu ayarda zararsız görevlerin yaklaşık %66'sı hâlâ tamamlanıyor ve bu maliyet güvenlik sayısının yanında raporlanıyor. NotInject aşırı savunma kıyaslamasında hiç yanlış alarm vermedi. Deneylerden AgentDojo düzeneğine iki düzeltme çıktı.</p>
+              <div class="links"><a href="https://github.com/cgrtml/reasongate" target="_blank" rel="noopener">Kod</a><a href="https://doi.org/10.5281/zenodo.23178080" target="_blank" rel="noopener">Ön baskı</a></div>
+              <div class="tags"><span class="tag">prompt injection</span><span class="tag">LLM ajanları</span><span class="tag">AgentDojo</span></div>
+            </div>
+          </li>
           <li class="entry">
             <div class="year">2026&ndash;</div>
             <div>
@@ -118,7 +133,7 @@
             <div>
               <p class="title">Vardenus: Yapay Zeka Destekli PropTech &amp; LegalTech Platformu</p>
               <p class="meta">Kurucu Ortak &amp; CTO, Hezarfen LLC · <a href="https://www.vardenus.com" target="_blank" rel="noopener">vardenus.com</a></p>
-              <p class="desc">Kiracı, mülk sahibi ve müteahhitleri buluşturan yapay zeka destekli bir kiralama platformunun teknik vizyonunu yönetiyorum: atıfa dayalı, yargı yetkisine duyarlı rehberlik veren LLM ve geri getirim modülü, uyumluluk farkındalıklı güvenlik korumaları, ölçeklenebilir bulut ve MLOps altyapısı. Tokenize mülkiyet ve emanet otomasyonu iş akışları tasarlandı ve geliştirildi.</p>
+              <p class="desc">Kiracı, mülk sahibi ve müteahhitleri buluşturan çok taraflı bir kiralama platformu (Next.js, AWS Lambda, MongoDB, Stripe Connect). Benim payım: ilan denetimi, kira sözleşmesi, ödeme, puanlama ve abonelik faturalaması alanlarında 28 birleştirilmiş pull request ve canlı API'lerde güvenlik düzeltmeleri (kimlik doğrulamasız olarak canlı tek kullanımlık kod döndüren bir uç nokta, reddedilmiş ilanları doğrudan bağlantıyla açığa çıkaran bir boşluk ve sahiplik kontrolü olmayan bir ödeme uç noktası).</p>
               <div class="links"><a href="https://www.vardenus.com" target="_blank" rel="noopener">vardenus.com</a></div>
               <div class="tags"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">PropTech</span><span class="tag">blokzincir</span></div>
             </div>
@@ -128,7 +143,7 @@
             <div>
               <p class="title">OrthoAtlas: Ortodonti için Klinik RAG Asistanı</p>
               <p class="meta">Geliştirici · <a href="https://orthoatlas.ai" target="_blank" rel="noopener">orthoatlas.ai</a> · üretimde geri getirimli LLM sistemi, Q1 dergide değerlendirildi</p>
-              <p class="desc">Halüsinasyonu en aza indirmek için her yanıtı klinik kaynaklara dayandıran, vaka analizi akışı olan ve hekimi döngüde tutan bir ortodonti/diş hekimliği asistanı: araç kararı destekler, kararı hekim verir. Render, Supabase, Qdrant vektör arama ve Voyage AI gömme üzerine kurulu; Türkçe ve İngilizce çalışıyor. Sistem <strong>AlimGPT</strong> adıyla GPT-4o, Gemini ve Llama'ya karşı kör bir karşılaştırmada değerlendirildi ve sonuçlar <em>Dentistry Journal</em>'da yayımlandı.</p>
+              <p class="desc">Halüsinasyonu en aza indirmek için her yanıtı klinik kaynaklara dayandıran, vaka analizi akışı olan ve hekimi döngüde tutan bir ortodonti/diş hekimliği asistanı: araç kararı destekler, kararı hekim verir. Render, Supabase, Qdrant vektör arama ve Voyage AI gömme üzerine kurulu; Türkçe ve İngilizce çalışıyor. Asistanın klinik liderimizin kurduğu, GPT-4 Turbo tabanlı önceki sürümü <strong>AlimGPT</strong>, GPT-4o, Gemini ve Llama'ya karşı kör bir karşılaştırmada değerlendirildi ve sonuçlar <em>Dentistry Journal</em>'da yayımlandı; çalışmanın ortak yazarıyım, OrthoAtlas'ı da ardından tek mühendis olarak kurdum.</p>
               <div class="links"><a href="https://orthoatlas.ai" target="_blank" rel="noopener">orthoatlas.ai</a><a href="https://doi.org/10.3390/dj14040219" target="_blank" rel="noopener">Değerlendirme makalesi</a></div>
               <div class="tags"><span class="tag">RAG</span><span class="tag">klinik yapay zeka</span><span class="tag">vektör arama</span><span class="tag">değerlendirme</span></div>
             </div>
