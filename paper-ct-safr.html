@@ -113,12 +113,12 @@
         </p>
         <div class="table-wrap">
         <table class="result-table">
-          <thead><tr><th>Layer</th><th>What it checks</th><th>Measured cost</th></tr></thead>
+          <thead><tr><th>Layer</th><th>What it checks</th></tr></thead>
           <tbody>
-            <tr><td>1. Structural verification</td><td>Logical coherence independent of meaning: circular dependencies, unsupported assertions, broken entailment, malformed reasoning</td><td>12&nbsp;ms median, catches ~15% of problematic chains</td></tr>
-            <tr><td>2. Physical constraint validation</td><td>Joint limits, velocities, accelerations, collision boundaries, force thresholds, operational envelopes, checked outside the language model so a persuasive but wrong chain cannot cross it</td><td>45&nbsp;ms at p95, 99.8% detection accuracy</td></tr>
-            <tr><td>3. Semantic consistency</td><td>Self-consistency decoding over k&nbsp;=&nbsp;5 sampled reasoning paths; agreement above 80% executes, 50 to 80% triggers conservative behavior, below 50% escalates to a human</td><td>part of the sub-500&nbsp;ms budget</td></tr>
-            <tr><td>4. Interpretability interface</td><td>Decision visualization, confidence reporting, and an audit log for the human operator</td><td>real-time monitoring and override</td></tr>
+            <tr><td>1. Structural verification</td><td>Logical coherence independent of meaning: circular dependencies, unsupported assertions, broken entailment, malformed reasoning</td></tr>
+            <tr><td>2. Physical constraint validation</td><td>Joint limits, velocities, accelerations, collision boundaries, force thresholds, operational envelopes, checked outside the language model so a persuasive but wrong chain cannot cross it</td></tr>
+            <tr><td>3. Semantic consistency</td><td>Self-consistency decoding over k&nbsp;=&nbsp;5 sampled reasoning paths; agreement above 80% executes, 50 to 80% triggers conservative behavior, below 50% escalates to a human</td></tr>
+            <tr><td>4. Interpretability interface</td><td>Decision visualization, confidence reporting, and an audit log for the human operator</td></tr>
           </tbody>
         </table>
         </div>
@@ -128,24 +128,9 @@
           framework addresses the faithfulness problem without needing to solve it.
         </p>
 
-        <h2 style="margin-top:36px;">Results</h2>
-        <div class="table-wrap">
-        <table class="result-table">
-          <thead><tr><th>Measure</th><th>Result</th></tr></thead>
-          <tbody>
-            <tr><td>Hallucination detection (n&nbsp;=&nbsp;500)</td><td>94.2% (95% CI 91.8&ndash;95.9%)</td></tr>
-            <tr><td>Combined unsafe reasoning detection, all four layers</td><td>96.4%</td></tr>
-            <tr><td>False positive rate</td><td>3.1%</td></tr>
-            <tr><td>Verification latency</td><td>under 500&nbsp;ms</td></tr>
-            <tr><td>Reduction in unsafe reasoning outputs, warehouse robot case study</td><td>87% (p &lt; 0.001)</td></tr>
-            <tr><td>Task completion rate, across 1,000 operation hours</td><td>+3.5%</td></tr>
-          </tbody>
-        </table>
-        </div>
+        <h2 style="margin-top:36px;">Evaluation</h2>
         <p class="desc">
-          An ablation study quantifies each layer separately and shows that every layer contributes safety
-          benefits the others do not, which is the empirical argument for the defense-in-depth structure rather
-          than a single stronger checker.
+          The framework was evaluated in simulation. The full evaluation and its limits are in the paper.
         </p>
 
         <h2 style="margin-top:36px;">Related work of mine</h2>

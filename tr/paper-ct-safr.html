@@ -93,12 +93,12 @@
         </p>
         <div class="table-wrap">
         <table class="result-table">
-          <thead><tr><th>Katman</th><th>Ne denetliyor</th><th>Ölçülen maliyet</th></tr></thead>
+          <thead><tr><th>Katman</th><th>Ne denetliyor</th></tr></thead>
           <tbody>
-            <tr><td>1. Yapısal doğrulama</td><td>Anlamdan bağımsız mantıksal tutarlılık: döngüsel bağımlılıklar, dayanaksız iddialar, kopan çıkarım, bozuk akıl yürütme biçimi</td><td>12&nbsp;ms medyan, sorunlu zincirlerin ~%15'ini yakalıyor</td></tr>
-            <tr><td>2. Fiziksel kısıt doğrulama</td><td>Eklem limitleri, hızlar, ivmeler, çarpışma sınırları, kuvvet eşikleri, çalışma zarfı; dil modelinin dışında denetleniyor, böylece ikna edici ama yanlış bir zincir bu sınırı geçemiyor</td><td>p95'te 45&nbsp;ms, %99,8 tespit doğruluğu</td></tr>
-            <tr><td>3. Anlamsal tutarlılık</td><td>k&nbsp;=&nbsp;5 farklı akıl yürütme yolu üzerinde öz-tutarlılık kod çözme; %80 üzeri uzlaşma yürütülüyor, %50-80 muhafazakâr davranışı tetikliyor, %50 altı insana çıkıyor</td><td>500&nbsp;ms altı bütçenin içinde</td></tr>
-            <tr><td>4. Yorumlanabilirlik arayüzü</td><td>Karar görselleştirmesi, güven raporlaması ve insan operatör için denetim kaydı</td><td>gerçek zamanlı izleme ve müdahale</td></tr>
+            <tr><td>1. Yapısal doğrulama</td><td>Anlamdan bağımsız mantıksal tutarlılık: döngüsel bağımlılıklar, dayanaksız iddialar, kopan çıkarım, bozuk akıl yürütme biçimi</td></tr>
+            <tr><td>2. Fiziksel kısıt doğrulama</td><td>Eklem limitleri, hızlar, ivmeler, çarpışma sınırları, kuvvet eşikleri, çalışma zarfı; dil modelinin dışında denetleniyor, böylece ikna edici ama yanlış bir zincir bu sınırı geçemiyor</td></tr>
+            <tr><td>3. Anlamsal tutarlılık</td><td>k&nbsp;=&nbsp;5 farklı akıl yürütme yolu üzerinde öz-tutarlılık kod çözme; %80 üzeri uzlaşma yürütülüyor, %50-80 muhafazakâr davranışı tetikliyor, %50 altı insana çıkıyor</td></tr>
+            <tr><td>4. Yorumlanabilirlik arayüzü</td><td>Karar görselleştirmesi, güven raporlaması ve insan operatör için denetim kaydı</td></tr>
           </tbody>
         </table>
         </div>
@@ -108,24 +108,9 @@
           zorunda kalmadan böyle karşılıyor.
         </p>
 
-        <h2 style="margin-top:36px;">Sonuçlar</h2>
-        <div class="table-wrap">
-        <table class="result-table">
-          <thead><tr><th>Ölçüm</th><th>Sonuç</th></tr></thead>
-          <tbody>
-            <tr><td>Halüsinasyon tespiti (n&nbsp;=&nbsp;500)</td><td>%94,2 (%95 GA 91,8&ndash;95,9)</td></tr>
-            <tr><td>Dört katmanın birleşik güvensiz akıl yürütme tespiti</td><td>%96,4</td></tr>
-            <tr><td>Yanlış pozitif oranı</td><td>%3,1</td></tr>
-            <tr><td>Doğrulama gecikmesi</td><td>500&nbsp;ms altı</td></tr>
-            <tr><td>Depo robotu senaryosunda güvensiz çıktı azalması</td><td>%87 (p &lt; 0,001)</td></tr>
-            <tr><td>1.000 çalışma saati boyunca görev tamamlama oranı</td><td>+%3,5</td></tr>
-          </tbody>
-        </table>
-        </div>
+        <h2 style="margin-top:36px;">Değerlendirme</h2>
         <p class="desc">
-          Ablasyon çalışması her katmanın katkısını ayrı ayrı ölçüyor ve her katmanın diğerlerinin sağlamadığı bir
-          güvenlik faydası getirdiğini gösteriyor. Tek bir güçlü denetleyici yerine derinlemesine savunma
-          kurmanın deneysel gerekçesi bu.
+          Çerçeve simülasyonda değerlendirildi. Değerlendirmenin tamamı ve sınırları makalede.
         </p>
 
         <h2 style="margin-top:36px;">Bağlantılı kendi çalışmam</h2>
