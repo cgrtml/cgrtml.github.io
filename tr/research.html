@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Araştırma · Cagri Temel</title>
-  <meta name="description" content="Cagri Temel'in araştırma ve projeleri: açıklanabilir yapay zeka, otonom robotlar için güvenli Chain-of-Thought akıl yürütme, neural trees ve güvenilir yapay zeka sistemleri." />
+  <meta name="description" content="Cagri Temel'in LLM ajanlarının güvenliği, yorumlanabilir modeller ve yapay zekanın denetlenmesi üzerine araştırmaları." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
@@ -38,183 +38,101 @@
     <section class="section">
       <div class="container">
         <h1>Araştırma &amp; Projeler</h1>
-        <p class="lead">Gerçek sistemlere uygulanan açıklanabilir, güvenli ve güvenilir yapay zeka geliştiriyorum.</p>
+        <p class="lead">Bir yapay zeka sisteminin kendisi hakkında söylediğinin nasıl denetleneceğini çalışıyorum. Konularım LLM ajanları, robotlar ve yorumlanabilir modeller.</p>
 
-        <h2 style="margin-top:40px;">Araştırma Beyanı</h2>
+        <h2 style="margin-top:40px;">Araştırma beyanı</h2>
         <div class="prose">
-        <p>
-          Çalışmam tek bir taahhütten başlıyor: bir yapay zeka sisteminin kendisi hakkında ürettiği iddia, bir
-          başkası tarafından denetlenebilir olmalı.
-        </p>
-        <p>
-          Bu taahhüt pratik bir problemden çıktı. Chain-of-Thought akıl yürütmesi dil modellerini incelenebilir
-          gösterdi, sonra ölçüm şunu gösterdi: izler gerçek karar sürecini yalnızca %25 ila %39 oranında
-          sözelleştiriyor ve tam da görev zorlaştıkça daha da bozuluyor.
-          <a href="paper-ct-safr.html">CT-SAFR</a>'da tavrım şu oldu: bu, açıklamaları daha dürüst yaparak
-          çözülecek bir problem değil, etrafından dolaşılacak bir problem; yani akıl yürütmenin sadık olmasına
-          hiç bağlı olmayan güvenlik katmanları. <a href="paper-trace.html">TRACE</a>'te diğer yarısını aldım:
-          denetim gereksinimini karar mimarisinin içine kurup bir olayın tahmin edilmek yerine sensör kanıtından
-          yeniden kurulabilmesini sağladım. Yumuşak karar ağaçları üzerine çalışmamda aynı taahhüt model seçimi
-          olarak beliriyor: beş yorumlanabilir parametre, on yedi opak bölünmenin ulaştığı yere ulaştı ve bu
-          karşılaştırma ancak 5&times;2cv F-testi farkın gerçek olduğunu söylediği için sayıldı.
-        </p>
-        <p>Buradan üç soru çıkıyor.</p>
-        <p>
-          <strong>Bir: Bir akıl yürütme sisteminin açıklamasına güvenmeden onun hakkında ne doğrulanabilir?</strong>
-          Sadakatsiz bir izin altında hangi güvenlik özelliklerinin ayakta kaldığını, hangilerinin sessizce
-          çöktüğünü karakterize etmek istiyorum.
-        </p>
-        <p>
-          <strong>İki: Denetlenebilirliğin maliyeti nedir?</strong> TRACE simülasyonda milisaniye altı yük
-          raporluyor; bu bir başlangıç, cevap değil. Asıl soru sınır: bir sistem, izlediği davranışı değiştirmeye
-          başlamadan önce ne kadar izlenebilirlik taşıyabilir.
-        </p>
-        <p>
-          <strong>Üç: Bir güvenlik iddiasının doğru olduğunu nereden biliyoruz?</strong> Güvenlik sonuçları,
-          doğruluk sonuçlarının yirmi yıl önce raporlandığı gibi raporlanıyor: tek koşuda tek sayı. 500 örnekte
-          %94 tespit ile 50 örnekte %94 aynı iddia değil, ama alanımız ikisini çoğunlukla aynı şekilde yazıyor.
-          Kurduğum eğitim platformunun istatistiksel kanıtı sona değil merkeze koymasının sebebi de bu.
-        </p>
+          <p>Bir yapay zeka sisteminin kendisi hakkında öne sürdüğü şeyi başka biri denetleyebilmeli. Bütün çalışmam buradan başlıyor.</p>
+          <p>Konu pratik bir problemden çıktı. Düşünce zinciri (Chain of Thought) dil modellerini kolay incelenir gösterdi. Sonra yayımlanan ölçümler, akıl yürüten modellerin gerçek karar sürecini yalnızca %25 ile %39 arasında dile getirdiğini ve zor görevlerde bunun daha da düştüğünü gösterdi. <a href="paper-ct-safr.html">CT-SAFR</a> çalışmasında açıklamanın yanlış olabileceğini baştan kabul ettim ve fiziksel güvenlik denetimlerini dil modelinin dışına koydum. <a href="paper-trace.html">TRACE</a> çalışmasında öbür uca baktım. Orada bir müfettiş robotun ne yaptığını kayıttan çıkarmak zorunda.</p>
+          <p>Şu anki çalışmam LLM ajanları üzerine. Güvenilmeyen metin okuyup gerçek araçları çağıran bir ajan o metinle yönlendirilebilir. <a href="https://github.com/cgrtml/reasongate" target="_blank" rel="noopener">reasongate</a> bir araç çağrısına, argümanlarının nereden geldiğine bakarak karar verir. Modele çağrının güvenli olup olmadığını sormaz.</p>
+          <h3>Üzerinde çalışmak istediğim sorular</h3>
+          <p><strong>Açıklamasına güvenmeden bir akıl yürütme sistemi hakkında ne doğrulanabilir?</strong> Bazı güvenlik özellikleri yanlış bir açıklamada da ayakta kalmalı. Hangilerinin kaldığını bilmek istiyorum.</p>
+          <p><strong>Denetlenmenin bedeli nedir?</strong> Saldırıyı durduran bir savunma dürüst işlerin bir kısmını da durdurur. reasongate için bu bedel normal görevlerin yaklaşık üçte biriydi. Bu dengeyi insanların kullandığı sistemlerde ölçmek istiyorum.</p>
+          <p><strong>Bir güvenlik iddiasının doğru olduğunu nereden biliyoruz?</strong> 500 örnekte %94 tespit ile 50 örnekte %94 tespit farklı iddialardır. Makaleler ikisini de çoğu zaman tek koşudan tek sayı olarak veriyor. Belirsizliğiyle ve onu yanlış çıkarabilecek bir kontrolle birlikte gelen sonuçlar istiyorum.</p>
         </div>
 
-        <h2 style="margin-top:48px;">Odak Alanları</h2>
-        <div class="cards">
-          <div class="card">
-            <h3>Açıklanabilir &amp; Güvenilir Yapay Zeka</h3>
-            <p>Yapay zeka kararlarını izlenebilir ve denetlenebilir kılan, EU AI Act ve ISO 13482 gibi yeni yönetişim gereksinimlerine göre tasarlanmış çerçeveler.</p>
-            <div class="tags"><span class="tag">XAI</span><span class="tag">denetlenebilirlik</span></div>
-          </div>
-          <div class="card">
-            <h3>Güvenli Chain-of-Thought Akıl Yürütme</h3>
-            <p>Yapısal, fiziksel, anlamsal ve yorumlanabilirlik katmanları boyunca, robot hareket etmeden önce halüsinasyon veya güvensiz akıl yürütmeyi tespit eden derinlemesine doğrulama.</p>
-            <div class="tags"><span class="tag">LLM güvenliği</span><span class="tag">robotik</span></div>
-          </div>
-          <div class="card">
-            <h3>Yorumlanabilir Makine Öğrenmesi</h3>
-            <p>Sensör gürültüsü ve eksik veri altında sağlam, açıklanabilir tahmin için neural-tree toplulukları ve diğer hibrit mimariler.</p>
-            <div class="tags"><span class="tag">neural trees</span><span class="tag">dayanıklılık</span></div>
-          </div>
-          <div class="card">
-            <h3>LLM Ajanlarının Güvenliği</h3>
-            <p>Gerçek araç çağıran ajanlar için prompt injection savunmaları: her çağrıyı argümanlarının nereden geldiğine göre denetlemek; açık bir kıyaslama setinde ölçmek ve fayda maliyetini güvenlik sayısının yanında raporlamak.</p>
-            <div class="tags"><span class="tag">prompt injection</span><span class="tag">ajan güvenliği</span></div>
-          </div>
-          <div class="card">
-            <h3>Uygulamalı LLM Sistemleri</h3>
-            <p>Yanıtlarını kaynak göstererek veren, kaynağa dayalı LLM sistemleri ve geri getirim kalitesini canlı yol üzerinde ölçen bir değerlendirme düzeneği.</p>
-            <div class="tags"><span class="tag">RAG</span><span class="tag">değerlendirme</span></div>
-          </div>
-        </div>
-
-        <h2 style="margin-top:48px;">Seçilmiş Projeler</h2>
+        <h2 style="margin-top:48px;">Projeler</h2>
         <ul class="entry-list">
           <li class="entry">
-            <div class="year">2026&ndash;</div>
+            <div class="year">2026'dan beri</div>
             <div>
-              <p class="title">reasongate: LLM Ajanları için Köken Tabanlı Araç Çağrısı Kapısı</p>
-              <p class="meta">Araştırma &middot; açık kaynak (PyPI, Apache-2.0) &middot; <a href="https://doi.org/10.5281/zenodo.23178080" target="_blank" rel="noopener">Zenodo ön baskı</a></p>
-              <p class="desc">Bir ajanın araç çağrısındaki her argümanın nereden geldiğini çağrı çalışmadan önce denetleyen, bağımlılıksız ve modelden bağımsız bir kapı; her karar için izin ver, işaretle ya da engelle yanıtını bir denetim kaydıyla döndürüyor. AgentDojo'nun gerçek ele geçirme senaryoları döngüde model olmadan yeniden oynatıldığında, argüman lekelenmesi saldırı başarısını 609 görev çiftinde %95.6'dan %3.1'e indirdi; bu ayarda zararsız görevlerin yaklaşık %66'sı hâlâ tamamlanıyor ve bu maliyet güvenlik sayısının yanında raporlanıyor. NotInject aşırı savunma kıyaslamasında hiç yanlış alarm vermedi. Deneylerden AgentDojo düzeneğine iki düzeltme çıktı.</p>
+              <p class="title">reasongate: LLM ajanları için araç çağrısı kapısı</p>
+              <p class="meta">Araştırma &middot; açık kaynak (PyPI, Apache 2.0) &middot; <a href="https://doi.org/10.5281/zenodo.23178080" target="_blank" rel="noopener">Zenodo ön baskı</a></p>
+              <p class="desc">Araç çağrısı çalışmadan önce her argümanın nereden geldiğine bakar. Cevap izin ver, işaretle ya da engelle olur ve her çağrı bir denetim kaydı bırakır. AgentDojo ölçütündeki saldırıları döngüde model olmadan yeniden oynattım. Saldırı başarısı 609 görev çiftinde %95.6 değerinden %3.1 değerine düştü ve normal görevlerin yaklaşık %66 kadarı yine tamamlandı. NotInject ölçütünde hiç yanlış alarm vermedi. Bu deneylerden AgentDojo için iki düzeltme de gönderdim.</p>
               <div class="links"><a href="https://github.com/cgrtml/reasongate" target="_blank" rel="noopener">Kod</a><a href="https://doi.org/10.5281/zenodo.23178080" target="_blank" rel="noopener">Ön baskı</a></div>
-              <div class="tags"><span class="tag">prompt injection</span><span class="tag">LLM ajanları</span><span class="tag">AgentDojo</span></div>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2026&ndash;</div>
+            <div class="year">2026'dan beri</div>
             <div>
-              <p class="title">safecot-ros2: Kayma Farkındalıklı Durum Kestirimi ve Güvenlik İzleme</p>
-              <p class="meta">Araştırma &middot; ROS 2 Jazzy, Gazebo Harmonic &middot; kod özel depoda, talep üzerine paylaşılıyor</p>
-              <p class="desc">Tekerlek kayması için bir ölçüm düzeneği. ROS 1 Noetic ve Gazebo Classic yığınından taşındı, her koşum tekrarlanabilir olsun diye kapsayıcıya alındı; 22 birim testi ve betikle koşan deney taramaları var. İlk sonucu ayakta kalmadı: sonradan bulunan bir düzenek hatası yüzünden robot ön kenarına dayanmış 13.3 derece eğik duruyordu, gövde zemine sürtüyordu ve ölçülen kaymayı aslında bu üretiyordu. Robot düzeltildikten sonra kayma, denetimli düşük sürtünmeli bir rampada yeniden kuruldu: robot 2.79&nbsp;m ilerlerken odometri 9.65&nbsp;m rapor ediyor, aynı eğimi tırmanan yüksek sürtünmeli kontrol rampasında ise hata %0.34. IMU'yu tekerlek odometrisiyle <code>robot_localization</code> üzerinden kaynaştırmak bu 6.85&nbsp;m'lik hatanın 9&nbsp;mm'sini kurtarıyor. Her iddia, raporlanmadan önce en basit alternatife karşı ölçülüyor.</p>
+              <p class="title">safecot-ros2: tekerlek kayması ve durum kestirimi</p>
+              <p class="meta">Araştırma &middot; ROS 2 Jazzy, Gazebo Harmonic &middot; özel depo, kod talep üzerine</p>
+              <p class="desc">Tekerlek kaymasını ölçmek için bir ROS 2 düzeneği. ROS 1'den taşıdım ve her koşum tekrarlanabilsin diye kapsayıcıya aldım. İlk sonucum ayakta kalmadı. Robot ön kenarına yaslanmış, 13.3 derece eğik duruyordu ve ölçtüğüm kaymayı yere sürten gövde üretiyordu. Bunu düzelttikten sonra kaymayı düşük sürtünmeli denetimli bir rampada yeniden ölçtüm. Robot 2.79&nbsp;m ilerliyor, odometrisi 9.65&nbsp;m gösteriyor. Yüksek sürtünmeli kontrol rampasında hata %0.34. IMU verisini <code>robot_localization</code> ile eklemek 6.85&nbsp;m hatanın yalnızca 9&nbsp;mm kadarını geri kazandırıyor.</p>
               <div class="links"><a href="../blog/rig-fault-tipping-robot.html">İlk sonucu geçersiz kılan düzenek hatası</a><a href="../blog/slip-detector-observability.html">Ölçümler ne gösterdi</a></div>
-              <div class="tags"><span class="tag">ROS 2</span><span class="tag">durum kestirimi</span><span class="tag">ablasyon</span><span class="tag">Gazebo</span></div>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2023–</div>
+            <div class="year">2023'ten beri</div>
             <div>
-              <p class="title">Vardenus: Yapay Zeka Destekli PropTech &amp; LegalTech Platformu</p>
+              <p class="title">Vardenus: bir kiralama platformu</p>
               <p class="meta">Kurucu Ortak &amp; CTO, Hezarfen LLC · <a href="https://www.vardenus.com" target="_blank" rel="noopener">vardenus.com</a></p>
-              <p class="desc">Kiracı, mülk sahibi ve müteahhitleri buluşturan çok taraflı bir kiralama platformu (Next.js, AWS Lambda, MongoDB, Stripe Connect). Benim payım: ilan denetimi, kira sözleşmesi, ödeme, puanlama ve abonelik faturalaması alanlarında 28 birleştirilmiş pull request ve canlı API'lerde güvenlik düzeltmeleri (kimlik doğrulamasız olarak canlı tek kullanımlık kod döndüren bir uç nokta, reddedilmiş ilanları doğrudan bağlantıyla açığa çıkaran bir boşluk ve sahiplik kontrolü olmayan bir ödeme uç noktası).</p>
+              <p class="desc">Ev sahiplerini, kiracıları ve ustaları bir araya getiriyor. Next.js, AWS Lambda, MongoDB ve Stripe Connect üzerinde çalışıyor. İlan, kira sözleşmesi, ödeme, puanlama ve faturalama alanlarında birleştirilmiş 28 pull request'im var. Üretimdeki API'lerde güvenlik sorunlarını da düzelttim. Bir uç nokta giriş yapmadan geçerli tek kullanımlık kodları döndürüyordu. Bir ödeme uç noktası da kaydın kime ait olduğuna bakmıyordu.</p>
               <div class="links"><a href="https://www.vardenus.com" target="_blank" rel="noopener">vardenus.com</a></div>
-              <div class="tags"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">PropTech</span><span class="tag">blokzincir</span></div>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2025&ndash;</div>
+            <div class="year">2025'ten beri</div>
             <div>
-              <p class="title">OrthoAtlas: Ortodonti için Klinik RAG Asistanı</p>
-              <p class="meta">Geliştirici · <a href="https://orthoatlas.ai" target="_blank" rel="noopener">orthoatlas.ai</a> · üretimde geri getirimli LLM sistemi, Q1 dergide değerlendirildi</p>
-              <p class="desc">Halüsinasyonu en aza indirmek için her yanıtı klinik kaynaklara dayandıran, vaka analizi akışı olan ve hekimi döngüde tutan bir ortodonti/diş hekimliği asistanı: araç kararı destekler, kararı hekim verir. Render, Supabase, Qdrant vektör arama ve Voyage AI gömme üzerine kurulu; Türkçe ve İngilizce çalışıyor. Asistanın klinik liderimizin kurduğu, GPT-4 Turbo tabanlı önceki sürümü <strong>AlimGPT</strong>, GPT-4o, Gemini ve Llama'ya karşı kör bir karşılaştırmada değerlendirildi ve sonuçlar <em>Dentistry Journal</em>'da yayımlandı; çalışmanın ortak yazarıyım, OrthoAtlas'ı da ardından tek mühendis olarak kurdum.</p>
+              <p class="title">OrthoAtlas: ortodonti için klinik asistan</p>
+              <p class="meta">Geliştirici · <a href="https://orthoatlas.ai" target="_blank" rel="noopener">orthoatlas.ai</a></p>
+              <p class="desc">Ortodonti ve diş hekimliği sorularını klinik kaynaklardan cevaplıyor ve kaynağını gösteriyor. Kararı hekim veriyor. Türkçe ve İngilizce çalışıyor. AlimGPT adlı önceki sürümü klinik liderimiz GPT 4 Turbo üzerinde kurmuştu. Bu sürüm <em>Dentistry Journal</em> dergisindeki kör bir çalışmada GPT 4o, Gemini ve Llama ile karşılaştırıldı. O çalışmanın ortak yazarıyım. OrthoAtlas'ı sonrasında tek mühendis olarak kurdum.</p>
               <div class="links"><a href="https://orthoatlas.ai" target="_blank" rel="noopener">orthoatlas.ai</a><a href="https://doi.org/10.3390/dj14040219" target="_blank" rel="noopener">Değerlendirme makalesi</a></div>
-              <div class="tags"><span class="tag">RAG</span><span class="tag">klinik yapay zeka</span><span class="tag">vektör arama</span><span class="tag">değerlendirme</span></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title">CT-SAFR: Robotlar için Güvenli &amp; Yorumlanabilir Chain-of-Thought</p>
+              <p class="title">CT-SAFR: robotun planını çalışmadan önce denetlemek</p>
               <p class="meta">Araştırma · IEEE CAI 2026'da sunuldu</p>
-              <p class="desc">Chain-of-Thought destekli otonom robotlardaki sadakat sorununu ele alan, çok katmanlı, derinlemesine bir doğrulama çerçevesi. Bir depo robotu senaryosunda 500&nbsp;ms altı gecikmeyle halüsinasyonların %94,2'sini, dört katman birlikte güvensiz akıl yürütmenin %96,4'ünü tespit etti ve beklemede olan bir ABD geçici patenti kapsamında.</p>
+              <p class="desc">Birbirinden bağımsız dört katman, robot harekete geçmeden önce dil modelinin akıl yürütmesini denetler. Fiziksel sınırlar modelin dışında kontrol edilir. İkna edici ama yanlış bir planın da bu denetimden geçmesi gerekir. Simülasyonda değerlendirildi.</p>
               <div class="links"><a href="paper-ct-safr.html">Özet ve sonuçlar</a><a href="https://ieeexplore.ieee.org/document/11536646" target="_blank" rel="noopener">IEEE Xplore</a><a href="https://arxiv.org/abs/2609.09692" target="_blank" rel="noopener">arXiv:2609.09692</a></div>
-              <div class="tags"><span class="tag">CoT güvenliği</span><span class="tag">doğrulama</span></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title">TRACE: Otonom Robotlar için Şeffaf Akıl Yürütme Mimarisi</p>
+              <p class="title">TRACE: robotun neden öyle davrandığının kaydı</p>
               <p class="meta">Araştırma · IEEE SoutheastCon 2026</p>
-              <p class="desc">Her otonom eylemi belgelenmiş nedensel zincirler aracılığıyla sensör kanıtına geri bağlayan, modelden bağımsız dört katmanlı bir karar çerçevesi; simüle edilmiş karar döngülerinde yüksek kanıt izlenebilirliği ve karar yeniden kurulabilirliği sağlar.</p>
+              <p class="desc">Robotun her eylemini arkasındaki sensör kanıtına bağlayan dört katmanlı bir karar çerçevesi. Makale, bir kararın ne kadar yeniden kurulabildiğini ölçen üç metrik de tanımlıyor. Simülasyonda değerlendirildi.</p>
               <div class="links"><a href="paper-trace.html">Özet ve sonuçlar</a><a href="https://ieeexplore.ieee.org/document/11476455" target="_blank" rel="noopener">IEEE Xplore</a><a href="https://arxiv.org/abs/2609.02861" target="_blank" rel="noopener">arXiv:2609.02861</a></div>
-              <div class="tags"><span class="tag">açıklanabilirlik</span><span class="tag">otonomi</span></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title">ML Academy: öğrenciye öğrendiğini kanıtlatan interaktif müfredat</p>
-              <p class="meta">Kurucu · <a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a> · açık kaynak, Türkçe ve İngilizce</p>
-              <p class="desc">Makine öğrenmesi, derin öğrenme ve büyük dil modelleri üzerine, tamamen tarayıcıda kurulum gerektirmeden çalışan 123 interaktif dersten oluşan ücretsiz müfredat. Mevcut görsel kaynaklar modelleri gösteriyor; bu müfredat öğrenciden görmeden önce tahmin etmesini, araç tanıtılmadan önce ona duyulan ihtiyacı hissetmesini ve iddiayı algoritmayı çalıştırarak kanıtlamasını istiyor. Bütün algoritma motorları (CART, rastgele orman, boosting, geri yayılımlı MLP, SVM, yumuşak karar ağaçları, PCA, BPE, word2vec) sıfırdan yazıldı ve bir doğrulama betiği derslerde geçen her sayıyı yeniden hesaplıyor.</p>
+              <p class="title">ML Academy: ücretsiz makine öğrenmesi kursu</p>
+              <p class="meta">Geliştirici · <a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a> · Türkçe ve İngilizce</p>
+              <p class="desc">Makine öğrenmesi, derin öğrenme ve büyük dil modelleri üzerine tarayıcıda çalışan 123 etkileşimli ders. Öğrenci önce tahmin ediyor, sonra sonucu görüyor ve ardından algoritmayı çalıştırıyor. Karar ağaçlarından word2vec'e kadar bütün algoritmaları sıfırdan yazdım. Derslerde geçen her sayıyı bir betik yeniden hesaplıyor.</p>
               <div class="links"><a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a><a href="https://github.com/cgrtml/ml-academy" target="_blank" rel="noopener">GitHub</a><a href="teaching.html">Eğitim sayfası</a></div>
-              <div class="tags"><span class="tag">bilgisayar bilimi eğitimi</span><span class="tag">interaktif</span><span class="tag">açık kaynak</span></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2025</div>
             <div>
-              <p class="title">Kalan Faydalı Ömür Tahmini için Açıklanabilir Neural Trees</p>
-              <p class="meta">Araştırma · turbofan motor prognostiği (NASA C-MAPSS)</p>
-              <p class="desc">Sensör gürültüsü ve eksik veri altında sağlam kalan-faydalı-ömür tahmini için "sensör-dropout artırımı" kullanan açıklanabilir bir neural-tree topluluğu. Gradyan tabanlı öznitelik-önemi açıklamalarıyla birlikte yüksek doğruluk ve hata toleransında büyük kazanımlar sağlar.</p>
-              <div class="tags"><span class="tag">prognostik</span><span class="tag">yorumlanabilirlik</span></div>
+              <p class="title">Motor ömrü tahmini için açıklanabilir sinir ağaçları</p>
+              <p class="meta">Araştırma · NASA C-MAPSS verisi</p>
+              <p class="desc">Bir turbofan motorun kalan faydalı ömrünü tahmin eden sinir ağaçları topluluğu. Gürültülü ve eksik sensörlerle başa çıkabilmesi için sensörler rastgele kapatılarak eğitiliyor.</p>
             </div>
           </li>
         </ul>
-        <h2 style="margin-top:48px;">Açık Kaynak Yazılım</h2>
+        <h2 style="margin-top:48px;">Diğer yazılımlar</h2>
         <ul class="entry-list">
-          <li class="entry">
-            <div class="year">Web</div>
-            <div>
-              <p class="title">ml-academy</p>
-              <p class="meta">123 derslik interaktif ML müfredatı · 165 görselleştirme · 387 akademik kaynak · kaynak kodu herkese açık · Türkçe ve İngilizce</p>
-              <p class="desc"><a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a>'un arkasındaki motor ve içerik. İçerik koddan ayrı, veri olarak saklanıyor; yeni ders eklemek bir bileşen değil bir nesne yazmak demek. Her sayısal iddiayı yeniden hesaplayan, ders yapısını denetleyen ve bütün görselleri sahte tuval üzerinde çizen bir doğrulama betiğiyle geliyor.</p>
-              <div class="links"><a href="https://mltraining.org" target="_blank" rel="noopener">Canlı site</a><a href="https://github.com/cgrtml/ml-academy" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </li>
-          <li class="entry">
-            <div class="year">PyPI</div>
-            <div>
-              <p class="title">reasongate</p>
-              <p class="meta">LLM uygulamaları için açıklanabilir, modelden bağımsız güvenlik kapısı · Apache-2.0 · çekirdekte sıfır bağımlılık · Python 3.9+</p>
-              <p class="desc">Bir LLM'e giren ve çıkan metni inceleyip her çağrı için makine okunur denetim kaydıyla birlikte açıklanabilir izin ver / işaretle / engelle kararı döndüren, kendi sunucunuzda çalıştırabileceğiniz bir kapı. Eşleştirmeden önce yaygın gizleme tekniklerini çözüyor, dolaylı enjeksiyona karşı getirilen bağlamı ve araç çıktısını tarıyor, çıktıda sızan sırları ve yerleştirilmiş kanarya belirtecini kontrol ediyor. Her engelleme bir gerekçe taşıyor. Kurulum: <code>pip install reasongate</code>.</p>
-              <p class="shields"><img src="https://img.shields.io/pypi/v/reasongate?label=PyPI&color=1a2b4a" alt="PyPI sürümü" loading="lazy" /><img src="https://img.shields.io/pepy/dt/reasongate?label=indirme&color=1a2b4a" alt="PyPI indirme" loading="lazy" /><img src="https://img.shields.io/github/stars/cgrtml/reasongate?label=yıldız&color=1a2b4a" alt="GitHub yıldız" loading="lazy" /></p>
-              <div class="links"><a href="https://pypi.org/project/reasongate/" target="_blank" rel="noopener">PyPI</a><a href="https://github.com/cgrtml/reasongate" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </li>
           <li class="entry">
             <div class="year">PyPI</div>
             <div>
               <p class="title">neural-trees</p>
-              <p class="meta">scikit-learn uyumlu PyTorch · Soft Decision Trees, HMoE, 5×2cv F-testi · MIT</p>
-              <p class="desc">Yumuşak karar ağaçları ve hiyerarşik uzman karışımlarının (HMoE) PyTorch implementasyonlarını ve istatistiksel model karşılaştırma testlerini içeren, scikit-learn uyumlu bir kütüphane. Kurulum: <code>pip install neural-trees</code>.</p>
+              <p class="meta">PyTorch · MIT lisansı</p>
+              <p class="desc">scikit-learn arayüzüyle PyTorch'ta yumuşak karar ağaçları ve hiyerarşik uzman karışımları. Model karşılaştırmak için istatistiksel testler de içeriyor. Kurulum <code>pip install neural-trees</code>.</p>
               <p class="shields"><img src="https://img.shields.io/pypi/v/neural-trees?label=PyPI&color=1a2b4a" alt="PyPI sürümü" loading="lazy" /><img src="https://img.shields.io/pepy/dt/neural-trees?label=indirme&color=1a2b4a" alt="PyPI indirme" loading="lazy" /><img src="https://img.shields.io/github/stars/cgrtml/neural-trees?label=yıldız&color=1a2b4a" alt="GitHub yıldız" loading="lazy" /></p>
               <div class="links"><a href="https://pypi.org/project/neural-trees/" target="_blank" rel="noopener">PyPI</a><a href="https://github.com/cgrtml/neural-trees" target="_blank" rel="noopener">GitHub</a><a href="https://cgrtml-neural-trees-app-s4xaiy.streamlit.app" target="_blank" rel="noopener">Canlı demo</a></div>
             </div>
@@ -223,8 +141,8 @@
             <div class="year">GitHub</div>
             <div>
               <p class="title">cognitest-framework</p>
-              <p class="meta">LLM destekli bilişsel yazılım test çerçevesi</p>
-              <p class="desc">Yazılım testine bilişsel yaklaşımları araştıran, LLM destekli bir test otomasyon çerçevesi; CT-SAFR'ın ardındaki doğrulama fikirleriyle ilişkili.</p>
+              <p class="meta">TechRxiv ön baskısının kodu</p>
+              <p class="desc">Test senaryolarını bir dil modelinin önerdiği, sıraladığı ve onardığı bir test otomasyon çerçevesi. Denetim fikirlerinin bir kısmı CT-SAFR'a geçti.</p>
               <div class="links"><a href="https://github.com/cgrtml/cognitest-framework" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>
@@ -232,8 +150,8 @@
             <div class="year">GitHub</div>
             <div>
               <p class="title">ml-playground</p>
-              <p class="meta">Etkileşimli ML model karşılaştırma alanı</p>
-              <p class="desc">scikit-learn, XGBoost, LightGBM, CatBoost, TabNet ve neural-trees'i yan yana karşılaştıran, 5×2cv anlamlılık testleri içeren etkileşimli bir oyun alanı.</p>
+              <p class="meta">Etkileşimli model karşılaştırma</p>
+              <p class="desc">scikit-learn, XGBoost, LightGBM, CatBoost, TabNet ve neural-trees modellerini aynı veri üzerinde 5&times;2cv anlamlılık testiyle karşılaştırıyor.</p>
               <div class="links"><a href="https://cgrtml-neural-trees-app-s4xaiy.streamlit.app" target="_blank" rel="noopener">Canlı demo</a><a href="https://github.com/cgrtml/ml-playground" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>
@@ -241,8 +159,8 @@
             <div class="year">GitHub</div>
             <div>
               <p class="title">turbofan-explainable-neural-trees</p>
-              <p class="meta">Kod · RUL tahmini için açıklanabilir neural trees</p>
-              <p class="desc">NASA C-MAPSS karşılaştırma kümesinde kalan-faydalı-ömür tahmini için açıklanabilir neural-tree modellerinin referans uygulaması.</p>
+              <p class="meta">NASA C-MAPSS verisi</p>
+              <p class="desc">Yukarıdaki motor ömrü projesinin kodu.</p>
               <div class="links"><a href="https://cgrtml-turbofan-explainable-neural-trees-app-wpwpsy.streamlit.app" target="_blank" rel="noopener">Canlı demo</a><a href="https://github.com/cgrtml/turbofan-explainable-neural-trees" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>

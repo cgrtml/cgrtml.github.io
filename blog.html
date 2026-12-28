@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog · Cagri Temel</title>
-  <meta name="description" content="Writing by Cagri Temel on explainable AI, AI safety, Chain-of-Thought reasoning, and building trustworthy AI products." />
+  <meta name="description" content="Posts by Cagri Temel on LLM agents, robots and interpretable machine learning." />
   <link rel="canonical" href="https://cagritemel.com/blog.html" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,7 +37,7 @@
     <section class="section">
       <div class="container">
         <h1>Blog</h1>
-        <p class="lead">Notes on explainable AI, AI safety, Chain-of-Thought reasoning, and building trustworthy AI products.</p>
+        <p class="lead">Posts about what I build and measure. Mostly LLM agents, robots and decision trees.</p>
 
         <p class="meta" style="margin:-8px 0 0;"><a href="/feed.xml">RSS feed</a> for new posts.</p>
         <h2 style="margin-top:36px;">Posts</h2>
@@ -46,27 +46,27 @@
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title"><a href="blog/what-an-ai-agent-can-reach-by-identity.html">I Built a Read-Only Map of What an AI Agent Can Reach by Identity. I Need Two Teams to Run It.</a></p>
+              <p class="title"><a href="blog/what-an-ai-agent-can-reach-by-identity.html">I Built a Read Only Map of What an AI Agent Can Reach by Identity. I Need Two Teams to Run It.</a></p>
               <p class="meta">November 24, 2026</p>
-              <p class="desc">An AI agent on an internet-facing host, running under a shared administrative identity, can reach network-isolated hosts without the firewall ever seeing it. A read-only tool that computes each agent's blast radius from exports a team already has, as a deterministic closure with the chain of evidence for every reached host, the counterfactual when the shared identity is split, and no language model anywhere in the computation. What I have, what I do not have, and the ask: two organisations to run it on their own machine over two weeks.</p>
+              <p class="desc">An AI agent that runs under a shared admin identity can reach machines the firewall was supposed to keep apart. I built a read only tool that maps this from exports a team already has. I am looking for two teams to run it on their own machines for two weeks.</p>
               <div class="links"><a href="blog/what-an-ai-agent-can-reach-by-identity.html">Read &rarr;</a></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title"><a href="blog/agent-gate-measured-without-a-model.html">I Measured an Agent Gate Without a Model in the Loop. Here Is What It Catches, and What It Costs.</a></p>
+              <p class="title"><a href="blog/agent-gate-measured-without-a-model.html">I Measured an Agent Gate Without a Model in the Loop. Here Is What It Catches and What It Costs.</a></p>
               <p class="meta">October 6, 2026 &middot; <a href="tr/blog/ajan-kapisini-modelsiz-olctum.html">T&uuml;rk&ccedil;esi</a></p>
-              <p class="desc">The paper behind ReasonGate, now on Zenodo. A provenance gate on tool calls, measured by replaying the fully hijacked agent through AgentDojo with no model at all: attack success from 95.6% to 3.1%, 34 points of the user's own tasks as the price, what it costs in front of real MCP servers, the fourteen defects found in my own gate, a coverage map next to another gateway, and the model that did not need it.</p>
+              <p class="desc">The paper behind reasongate. Attack success fell from 95.6% to 3.1% on AgentDojo and the price was 34 points of the normal tasks. The post also covers the fourteen defects I found in my own gate.</p>
               <div class="links"><a href="blog/agent-gate-measured-without-a-model.html">Read &rarr;</a></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title"><a href="blog/four-ways-to-grow-a-classifier.html">Four Ways to Grow a Classifier, and Why the Safest One Cannot Learn</a></p>
+              <p class="title"><a href="blog/four-ways-to-grow-a-classifier.html">Four Ways to Grow a Classifier and Why the Safest One Cannot Learn</a></p>
               <p class="meta">October 1, 2026 &middot; <a href="tr/blog/siniflandiriciyi-buyutmenin-dort-yolu.html">T&uuml;rk&ccedil;esi</a></p>
-              <p class="desc">My paper on arXiv: the obvious way to deepen a soft decision tree without changing its function leaves the new gates with a gradient that is exactly zero, not small, so the added level never learns. The proof, what it cost on Iris, Wine and Digits, why the cost is zero on two-class problems and tens of points on multi-class ones, and what the other three growth decisions actually buy.</p>
+              <p class="desc">One common way of deepening a soft decision tree gives the new gates a gradient of exactly zero. The added level never learns. The post explains the proof and what it cost on real datasets.</p>
               <div class="links"><a href="blog/four-ways-to-grow-a-classifier.html">Read &rarr;</a></div>
             </div>
           </li>
@@ -75,7 +75,7 @@
             <div>
               <p class="title"><a href="blog/neural-trees-ready-for-other-people.html">I Built neural-trees. It Is Ready for Other People. Here Is What It Does and What It Does Not.</a></p>
               <p class="meta">September 28, 2026 &middot; <a href="tr/blog/neural-trees-hazir.html">T&uuml;rk&ccedil;esi</a></p>
-              <p class="desc">A scikit-learn compatible library of tree models that train by gradient descent: soft, multivariate and omnivariate trees, a hierarchical mixture of experts and a growing network. Every claim is regenerated in CI, every prediction comes with a path and a verified counterfactual, the model exports to JSON and ONNX, and the honest benchmark says where it loses.</p>
+              <p class="desc">What the library does, how each prediction comes with a path you can read and where it loses to other models.</p>
               <div class="links"><a href="blog/neural-trees-ready-for-other-people.html">Read &rarr;</a></div>
             </div>
           </li>
@@ -84,7 +84,7 @@
             <div>
               <p class="title"><a href="blog/hn-broke-my-llm-agent-gate.html">What I Measured After Hacker News Broke My LLM Agent Gate</a></p>
               <p class="meta">September 15, 2026</p>
-              <p class="desc">In July a Show HN produced a working bypass and two people saying signature matching was the wrong method. They were right. What the rule layer actually catches on real attacks (19.8%), why 59% of the misses cannot be caught by any input filter, a provenance gate measured on AgentDojo (97% to 9% attack success, at a measured price in utility), five changes each re-measured, a model that did not need the gate, and a policy judge for the 59%.</p>
+              <p class="desc">In July people on Hacker News broke my gate and told me that signature matching was the wrong method. They were right. This is what I measured afterwards and what I changed.</p>
               <div class="links"><a href="blog/hn-broke-my-llm-agent-gate.html">Read &rarr;</a></div>
             </div>
           </li>
@@ -93,7 +93,7 @@
             <div>
               <p class="title"><a href="blog/why-did-the-robot-stop.html">A Warehouse Robot Stops and a Worker Walks Into It. Can Anyone Find Out Why?</a></p>
               <p class="meta">September 8, 2026 &middot; <a href="tr/blog/robot-neden-durdu.html">T&uuml;rk&ccedil;esi</a></p>
-              <p class="desc">A robot stops, a worker collides with it, and the logs say what happened without saying why. Post-hoc explanation answers the wrong question: it explains one prediction, while an investigation needs the decision sequence. How TRACE builds the audit trail into the architecture across four layers, the three metrics an outside engineer can compute from the log, the 0.12 ms it costs per cycle, and the 30 petabytes a fleet would need.</p>
+              <p class="desc">A robot stops and a worker walks into it. The logs say what happened but they do not say why. The post explains how TRACE keeps the record an investigation needs.</p>
               <div class="links"><a href="blog/why-did-the-robot-stop.html">Read &rarr;</a></div>
             </div>
           </li>
@@ -102,16 +102,16 @@
             <div>
               <p class="title"><a href="blog/robot-ran-faster-then-hit-the-barrier.html">A Robot Ran 100 Metres in 8.64 Seconds in Beijing: So What Does That Number Mean?</a></p>
               <p class="meta">August 27, 2026 &middot; <a href="tr/blog/robot-kostu-sonra-bariyere-carpti.html">T&uuml;rk&ccedil;esi</a></p>
-              <p class="desc">The Games by the numbers, the specifications of the record-setting Tiangong Ultra, and what happened after the finish line: several runners, the champion included, hit a padded barrier. Why stopping is harder than running, with the two limits worked through, why the arithmetic inverts off the track, numbers from my own slip measurements, and the deceleration test I would like the Games to add.</p>
+              <p class="desc">The champion hit a padded barrier after the finish line. The post looks at the numbers of the robot and at why stopping is harder than running.</p>
               <div class="links"><a href="blog/robot-ran-faster-then-hit-the-barrier.html">Read &rarr;</a></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title"><a href="blog/signal-eight-seconds-late.html">Can My Robot Tell What Ground It Is On? I Measured It, and the Answer Came Eight Seconds Late</a></p>
+              <p class="title"><a href="blog/signal-eight-seconds-late.html">Can My Robot Tell What Ground It Is On? I Measured It and the Answer Came Eight Seconds Late</a></p>
               <p class="meta">August 27, 2026 &middot; <a href="tr/blog/sinyal-sekiz-saniye-gec.html">Türkçesi</a></p>
-              <p class="desc">Three tests on the precondition for a terrain classifier: what it does on ground it has never seen, whether the information is in the data at all, and when the answer arrives. The experiment sheet, the tables, why derivative features cannot tell two steady states apart, and a warning that every number here was measured on a rig I later found to be faulty.</p>
+              <p class="desc">I tested whether a robot can tell from its own sensors that the ground is slippery. The information was in the data but it came 8.3 seconds into a ten second crossing. These numbers come from a rig I later found to be faulty.</p>
               <div class="links"><a href="blog/signal-eight-seconds-late.html">Read &rarr;</a></div>
             </div>
           </li>
@@ -120,7 +120,7 @@
             <div>
               <p class="title"><a href="blog/the-same-paper-keeps-arriving.html">I Reviewed for Five Conferences This Year. The Same Paper Keeps Arriving.</a></p>
               <p class="meta">August 25, 2026</p>
-              <p class="desc">Most submissions I score low are not wrong, they are unfalsifiable by the reader. I know that failure from the inside: my own slip study reported 0.869 accuracy and a 72 percent error reduction, and the effect was manufactured by a robot resting on its front edge. Why correct ablations are blind to a fault in the substrate every arm shares, and the five questions I ask instead.</p>
+              <p class="desc">Most papers I score low are not wrong. The reader has no way to check them. I made the same mistake in my own slip study and the post lists the five questions I ask now.</p>
               <div class="links"><a href="blog/the-same-paper-keeps-arriving.html">Read &rarr;</a></div>
             </div>
           </li>
@@ -129,7 +129,7 @@
             <div>
               <p class="title"><a href="blog/rig-fault-tipping-robot.html">My Robot Was Tipping 13 Degrees. That Was the Whole Result.</a></p>
               <p class="meta">August 21, 2026</p>
-              <p class="desc">A wheel-slip study invalidated by its own apparatus. The robot had been resting on its front edge at 13.3 degrees, confirmed by ground truth, IMU orientation and accelerometer alike and predicted by the geometry, and the chassis dragging was what produced the slip being measured. Why four months of correct ablations could not catch it, and how slip was re-established on a controlled ramp with a high-friction control arm.</p>
+              <p class="desc">My robot was resting on its front edge at 13.3 degrees and that produced the slip I was measuring. Why months of careful tests missed it and how I measured slip again.</p>
               <div class="links"><a href="blog/rig-fault-tipping-robot.html">Read &rarr;</a></div>
             </div>
           </li>
@@ -138,7 +138,7 @@
             <div>
               <p class="title"><a href="blog/slip-detector-observability.html">My Slip Detector Was Accurate. It Was Also Useless.</a></p>
               <p class="meta">August 19, 2026</p>
-              <p class="desc"><strong>Corrected August 19, 2026:</strong> the slip in this post came from the robot dragging its chassis at a 13.3 degree tilt, not from the friction. Level the robot and the same world produces no slip at all. Originally: a slip detector scored 0.869 accuracy and cut position error by 72 percent. The control arm, driving slower with no detector at all, did better. Then a sharper measurement explained why: a robot stuck with its wheels spinning and a robot driving normally look the same to wheel encoders and an IMU, at 0.552 balanced accuracy against 0.500 for a coin.</p>
+              <p class="desc">My detector scored 0.869 accuracy. Driving slower with no detector did better. The post carries a correction from August 19, 2026 about the tilted robot.</p>
               <div class="links"><a href="blog/slip-detector-observability.html">Read &rarr;</a></div>
             </div>
           </li>
@@ -147,7 +147,7 @@
             <div>
               <p class="title"><a href="blog/welcome.html">Welcome: what I write about</a></p>
               <p class="meta">June 18, 2026</p>
-              <p class="desc">A short note on why I started this blog and the topics I will cover: trustworthy AI, explainable reasoning, and lessons from building real AI products.</p>
+              <p class="desc">Why I started this blog and what I write about.</p>
               <div class="links"><a href="blog/welcome.html">Read &rarr;</a></div>
             </div>
           </li>
@@ -162,14 +162,14 @@
             <div>
               <p class="title"><a href="https://medium.com/@cagritemel/the-numbers-in-your-tutorial-are-probably-wrong-mine-were-393d1a2ebe0a">The Numbers in Your Tutorial Are Probably Wrong. Mine Were.</a></p>
               <p class="meta">Medium &middot; August 2026</p>
-              <p class="desc">Educational material quotes numbers, then the code changes and the prose does not. I gave myself a rule: a number does not appear in a lesson unless a test recomputes it. What that rule cost, and the contrastive learning bug it uncovered after I had spent four paragraphs confidently explaining the behaviour of my own mistake.</p>
+              <p class="desc">Educational material quotes numbers, then the code changes and the prose does not. I gave myself a rule: a number does not appear in a lesson unless a test recomputes it. What that rule cost and the contrastive learning bug it uncovered after I had spent four paragraphs confidently explaining the behaviour of my own mistake.</p>
               <div class="links"><a href="https://medium.com/@cagritemel/the-numbers-in-your-tutorial-are-probably-wrong-mine-were-393d1a2ebe0a">Read on Medium &rarr;</a></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title"><a href="https://medium.com/@cagritemel/why-most-machine-learning-methods-stay-unused-and-what-i-did-about-it-a289a3eb305a">Why Most Machine Learning Methods Stay Unused, and What I Did About It</a></p>
+              <p class="title"><a href="https://medium.com/@cagritemel/why-most-machine-learning-methods-stay-unused-and-what-i-did-about-it-a289a3eb305a">Why Most Machine Learning Methods Stay Unused and What I Did About It</a></p>
               <p class="meta">Medium &middot; April 2026</p>
               <p class="desc">Some of the most robust methods in machine learning exist only in papers. They are cited thousands of times and almost never used, not because they are irrelevant but because they are inaccessible. On closing that gap with tooling.</p>
               <div class="links"><a href="https://medium.com/@cagritemel/why-most-machine-learning-methods-stay-unused-and-what-i-did-about-it-a289a3eb305a">Read on Medium &rarr;</a></div>
@@ -178,7 +178,7 @@
           <li class="entry">
             <div class="year">2022</div>
             <div>
-              <p class="title">Java fundamentals, a four-part series</p>
+              <p class="title">Java fundamentals, a four part series</p>
               <p class="meta">Medium &middot; September 2022</p>
               <p class="desc">An introduction for beginners:
                 <a href="https://medium.com/@cagritemel/java-overview-953fa492dfd9">Java Overview</a>,

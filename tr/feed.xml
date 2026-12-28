@@ -5,7 +5,7 @@
     <title>Cagri Temel</title>
     <link>https://cagritemel.com/tr/blog.html</link>
     <atom:link href="https://cagritemel.com/tr/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Açıklanabilir yapay zeka, yapay zeka güvenliği, düşünce zinciri akıl yürütme ve güvenilir yapay zeka ürünleri geliştirme üzerine notlar.</description>
+    <description>Cagri Temel'in LLM ajanları, robotlar ve karar ağaçları üzerine yazıları.</description>
     <language>tr</language>
     <lastBuildDate>Tue, 06 Oct 2026 18:00:00 GMT</lastBuildDate>
     <item>
@@ -13,42 +13,42 @@
       <link>https://cagritemel.com/tr/blog/ajan-kapisini-modelsiz-olctum.html</link>
       <guid isPermaLink="true">https://cagritemel.com/tr/blog/ajan-kapisini-modelsiz-olctum.html</guid>
       <pubDate>Tue, 06 Oct 2026 18:00:00 GMT</pubDate>
-      <description>ReasonGate'in arkasındaki makale, artık Zenodo'da. Araç çağrıları üzerinde bir köken kapısı; tamamen ele geçirilmiş ajanı AgentDojo'da hiç model olmadan yeniden oynatarak ölçüldü: saldırı başarısı %95.6'dan %3.1'e, bedeli kullanıcının kendi görevlerinden 34 puan, gerçek MCP sunucularının önünde neye mal olduğu, kendi kapımda bulunan on dört kusur, başka bir ağ geçidinin yanındaki kapsama haritası ve kapıya ihtiyaç duymayan model.</description>
+      <description>reasongate makalesinin hikayesi. AgentDojo üzerinde saldırı başarısı %95.6 değerinden %3.1 değerine düştü. Bedeli normal görevlerden 34 puan oldu. Yazıda kendi kapımda bulduğum on dört kusur da var.</description>
     </item>
     <item>
       <title>Bir Sınıflandırıcıyı Büyütmenin Dört Yolu ve En Güvenli Görüneninin Neden Hiç Öğrenemediği</title>
       <link>https://cagritemel.com/tr/blog/siniflandiriciyi-buyutmenin-dort-yolu.html</link>
       <guid isPermaLink="true">https://cagritemel.com/tr/blog/siniflandiriciyi-buyutmenin-dort-yolu.html</guid>
       <pubDate>Thu, 01 Oct 2026 22:00:00 GMT</pubDate>
-      <description>arXiv'deki makalem: bir yumuşak karar ağacını fonksiyonunu bozmadan derinleştirmenin apaçık yolu, yeni kapılara küçük değil tam olarak sıfır bir gradyan bırakıyor; eklenen seviye hiç öğrenmiyor. İspat, Iris, Wine ve Digits'teki bedeli, bedelin iki sınıflı problemlerde neden sıfır ve çok sınıflılarda neden onlarca puan olduğu ve öbür üç büyüme kararının gerçekte ne satın aldığı.</description>
+      <description>Yumuşak karar ağacını derinleştirmenin yaygın bir yolu yeni kapılara tam olarak sıfır gradyan veriyor. Eklenen seviye hiç öğrenmiyor. Yazı ispatı ve gerçek veri kümelerindeki bedelini anlatıyor.</description>
     </item>
     <item>
       <title>neural-trees'i Yazdım. Artık Başkaları Kullanabilir. Ne Yapıyor, Ne Yapmıyor.</title>
       <link>https://cagritemel.com/tr/blog/neural-trees-hazir.html</link>
       <guid isPermaLink="true">https://cagritemel.com/tr/blog/neural-trees-hazir.html</guid>
       <pubDate>Mon, 28 Sep 2026 18:00:00 GMT</pubDate>
-      <description>Gradyan inişiyle eğitilen ağaç modelleri için scikit-learn uyumlu bir kütüphane: yumuşak, çok değişkenli ve omnivariate ağaçlar, hiyerarşik uzman karışımı ve büyüyen bir ağ. Her iddia CI'da yeniden üretiliyor, her tahminin yolu ve doğrulanmış karşı örneği var, model JSON ve ONNX'e çıkıyor ve dürüst kıyaslama nerede kaybettiğini söylüyor.</description>
+      <description>Kütüphane ne yapıyor, her tahmin okunabilir bir yolla nasıl geliyor ve başka modellere nerede kaybediyor.</description>
     </item>
     <item>
-      <title>Depo robotu durdu, arkasındaki işçi ona çarptı. Peki neden durduğunu kim bulabilir?</title>
+      <title>Depo Robotu Durdu, Arkasındaki İşçi Ona Çarptı. Peki Neden Durduğunu Kim Bulabilir?</title>
       <link>https://cagritemel.com/tr/blog/robot-neden-durdu.html</link>
       <guid isPermaLink="true">https://cagritemel.com/tr/blog/robot-neden-durdu.html</guid>
       <pubDate>Tue, 08 Sep 2026 18:00:00 GMT</pubDate>
-      <description>Robot duruyor, işçi ona çarpıyor, kayıtlar ne olduğunu söylüyor ama nedenini söylemiyor. TRACE'in denetim izini karar mimarisinin içine koyması, dışarıdan hesaplanabilen üç ölçüt ve çevrim ile filo başına maliyeti.</description>
+      <description>Robot duruyor ve bir işçi ona çarpıyor. Kayıtlar ne olduğunu söylüyor ama nedenini söylemiyor. TRACE incelemenin ihtiyaç duyduğu kaydı nasıl tutuyor, onu anlatıyorum.</description>
     </item>
     <item>
-      <title>Robot 100 metreyi Bolt'tan hızlı koştu. Sonra bariyere çarptı.</title>
+      <title>Pekin'de Bir Robot 100 Metreyi 8.64 Saniyede Koştu: Peki Bu Sayı Ne Anlama Geliyor?</title>
       <link>https://cagritemel.com/tr/blog/robot-kostu-sonra-bariyere-carpti.html</link>
       <guid isPermaLink="true">https://cagritemel.com/tr/blog/robot-kostu-sonra-bariyere-carpti.html</guid>
       <pubDate>Thu, 27 Aug 2026 18:00:00 GMT</pubDate>
-      <description>Tiangong Ultra, Pekin'deki Dünya İnsansı Robot Oyunları'nda 100 metreyi 8.64 saniyede koştu ve şampiyon dahil birkaç robot bitişten sonra yastıklı bariyere çarptı. Zor olan yarı durmak: pistte sınırı geometri koyuyor, pist dışında sürtünme koyuyor ve tekerlek enkoderi ile IMU o büyüklüğü göremiyor.</description>
+      <description>Şampiyon robot bitiş çizgisinden sonra yastıklı bariyere çarptı. Yazıda robotun sayılarına ve durmanın neden koşmaktan zor olduğuna bakıyorum.</description>
     </item>
     <item>
-      <title>Sinyal veride vardı. Sekiz saniye geç geldi.</title>
+      <title>Robotum Kaygan Zemini Tanıyabilir mi? Ölçtüm, Cevap Sekiz Saniye Geç Geldi</title>
       <link>https://cagritemel.com/tr/blog/sinyal-sekiz-saniye-gec.html</link>
       <guid isPermaLink="true">https://cagritemel.com/tr/blog/sinyal-sekiz-saniye-gec.html</guid>
       <pubDate>Thu, 27 Aug 2026 12:00:00 GMT</pubDate>
-      <description>Robot hâlâ kaygan yamadayken cevap vermesi gereken bir zemin sınıflandırıcı. Bilgi veride vardı, ama karar yaklaşık on saniyelik bir geçişin 8.3. saniyesinde geldi.</description>
+      <description>Bir robot zeminin kaygan olduğunu kendi sensörlerinden anlayabilir mi? Bilgi veride vardı ama on saniyelik geçişin 8.3. saniyesinde geldi. Bu sayılar sonradan bozuk çıkan bir düzenekten.</description>
     </item>
   </channel>
 </rss>

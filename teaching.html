@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Teaching &amp; Outreach · Cagri Temel</title>
-  <meta name="description" content="Teaching and outreach by Cagri Temel: ML Academy (mltraining.org), a free 123-lesson interactive machine-learning curriculum, university workshops, and open educational software." />
+  <meta name="description" content="Teaching by Cagri Temel. ML Academy is a free course of 123 interactive lessons. Also university workshops and mentoring." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Teaching &amp; Outreach · Cagri Temel" />
-  <meta property="og:description" content="ML Academy (mltraining.org): a free, open-source, 123-lesson interactive curriculum that teaches machine learning by asking students to prove what they claim." />
+  <meta property="og:description" content="Teaching by Cagri Temel. ML Academy is a free course of 123 interactive lessons. Also university workshops and mentoring." />
   <meta property="og:url" content="https://cagritemel.com/teaching.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,16 +60,10 @@
     <section class="section">
       <div class="container">
         <h1>Teaching &amp; Outreach</h1>
-        <p class="lead">I teach machine learning the way I do research: a claim only counts once someone has tested it. Everything below is free, open, and built for people who are starting from zero.</p>
+        <p class="lead">Courses, workshops and mentoring. The material is free and written for people who start from zero.</p>
 
         <h2 style="margin-top:44px;">ML Academy &middot; <a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a></h2>
-        <p class="desc">
-          ML Academy is a complete, free interactive curriculum that teaches machine learning, deep learning, and
-          large language models entirely in the browser. There are no videos, no installation, no accounts required
-          to start, and no payment. I designed the pedagogy, wrote all 123 lessons, and implemented every algorithm
-          engine and visualization behind them. The whole project is source-available and runs in
-          both English and Turkish.
-        </p>
+        <p class="desc">ML Academy is a free course on machine learning, deep learning and large language models. It runs in the browser. There is nothing to install or pay for and you can start without an account. I designed the course, wrote the 123 lessons and programmed the algorithms and the visualizations. The source is public and the course is in English and Turkish.</p>
 
         <div class="stats" style="margin-top:24px;">
           <a class="stat" href="https://mltraining.org" target="_blank" rel="noopener"><div class="num">123</div><div class="lbl">Lessons across 5 tracks</div></a>
@@ -79,34 +73,24 @@
         </div>
 
         <h3 style="margin-top:34px;">Why it exists</h3>
-        <p class="desc">
-          There are excellent interactive resources for machine learning: TensorFlow Playground, Distill, Seeing
-          Theory, the Poloclub explainers. They share one gap. They show you things, but nothing ever checks whether
-          you learned anything. You drag a slider, think "neat", and move on. ML Academy is built to close exactly
-          that gap, and the mechanism comes straight from my research background in statistical model comparison:
-          <strong>other courses show machine learning, this one makes you prove it</strong>.
-        </p>
+        <p class="desc">There are very good interactive resources for machine learning, such as TensorFlow Playground, Distill and Seeing Theory. They show you how things work. They do not check whether you learned it. I built ML Academy for that part. The idea comes from my work on comparing models with statistical tests.</p>
 
         <div class="cards" style="margin-top:22px;">
           <div class="card">
             <h3>Predict before you see</h3>
-            <p>Before any animation runs, the student commits to an answer. The hit rate becomes a calibration score, which is the one number that shows where intuition is unreliable.</p>
-            <div class="tags"><span class="tag">generation effect</span><span class="tag">calibration</span></div>
+            <p>The student commits to an answer before the animation runs. The hit rate becomes a calibration score that shows where intuition goes wrong.</p>
           </div>
           <div class="card">
             <h3>Feel the need before the tool</h3>
-            <p>Nobody is told that significance testing matters. The student builds a model, trusts the number, then re-splits the data with a new random seed and watches the ranking flip. Only then does the test appear.</p>
-            <div class="tags"><span class="tag">5&times;2cv F-test</span><span class="tag">McNemar</span></div>
+            <p>The student builds a model and trusts its score. Then the data is split again with a new random seed and the ranking flips. The significance test comes after that.</p>
           </div>
           <div class="card">
             <h3>Prove it by running it</h3>
-            <p>Lessons end with the algorithm itself, not a question about it. The student fills the blanks and presses RUN. Wrong answers are not rejected, they are executed: write a plus instead of a minus and you watch gradient ascent blow the loss up on screen.</p>
-            <div class="tags"><span class="tag">executable</span><span class="tag">Pyodide</span></div>
+            <p>Lessons end with the algorithm in code. The student fills the blanks and runs it. A wrong answer runs too. Write a plus where a minus should be and you watch the loss blow up.</p>
           </div>
           <div class="card">
             <h3>No number without a test</h3>
-            <p>Every figure quoted in a lesson is re-derived by a verification script before release. <code>./dogrula.sh</code> checks the numeric claims, the structure of every lesson, and renders all visualizations against a mock canvas to catch drawing errors.</p>
-            <div class="tags"><span class="tag">reproducible</span><span class="tag">verified</span></div>
+            <p>A script recomputes every number in the lessons before a release. It also checks the structure of each lesson and draws every visualization to catch errors.</p>
           </div>
         </div>
 
@@ -116,48 +100,40 @@
             <div class="year">Track 0</div>
             <div>
               <p class="title">Start from zero (15 lessons)</p>
-              <p class="desc">Algorithms, data, what learning is, memorization and overfitting, metrics, data leakage, and statistical evidence.</p>
+              <p class="desc">Algorithms, data, what learning is, memorization and overfitting, metrics, data leakage and statistical evidence.</p>
             </div>
           </li>
           <li class="entry">
             <div class="year">Track 1</div>
             <div>
               <p class="title">Classical machine learning (37 lessons)</p>
-              <p class="desc">k-NN, decision trees, random forests, boosting, logistic regression, SVM, soft decision trees, clustering, PCA and manifold methods.</p>
+              <p class="desc">kNN, decision trees, random forests, boosting, logistic regression, SVM, soft decision trees, clustering, PCA and manifold methods.</p>
             </div>
           </li>
           <li class="entry">
             <div class="year">Track 2</div>
             <div>
               <p class="title">Deep learning (22 lessons)</p>
-              <p class="desc">Neurons, backpropagation, optimizers, activations, regularization, batch normalization, CNNs, embeddings, and transfer learning.</p>
+              <p class="desc">Neurons, backpropagation, optimizers, activations, regularization, batch normalization, CNNs, embeddings and transfer learning.</p>
             </div>
           </li>
           <li class="entry">
             <div class="year">Track 3</div>
             <div>
               <p class="title">Large language models (29 lessons)</p>
-              <p class="desc">Tokenization, attention, the transformer block, sampling, pre-training and RLHF, hallucination, retrieval-augmented generation, and the KV cache.</p>
+              <p class="desc">Tokenization, attention, the transformer block, sampling, pretraining and RLHF, hallucination, retrieval augmented generation and the KV cache.</p>
             </div>
           </li>
           <li class="entry">
             <div class="year">Track 4</div>
             <div>
               <p class="title">Using AI (20 lessons)</p>
-              <p class="desc">Prompting, evaluation sets and confidence intervals, Elo comparison, debugging a RAG pipeline, agents, LLM-as-judge, red teaming, and cost.</p>
+              <p class="desc">Prompting, evaluation sets and confidence intervals, Elo comparison, debugging a RAG pipeline, agents, LLM as judge, red teaming and cost.</p>
             </div>
           </li>
         </ul>
 
-        <p class="desc" style="margin-top:18px;">
-          Alongside the lessons there is a catalogue of 25 models. Each entry states what the model does, how it
-          works, when to use it, <strong>when not to use it</strong>, working code, the key hyperparameters, and the
-          classic pitfall. Every algorithm in the site was written from scratch in plain JavaScript: CART with Gini
-          gain, random forests with bootstrap and feature subsampling, gradient boosting, an MLP with
-          backpropagation, linear SVM, soft decision trees, k-means, PCA with Jacobi eigendecomposition, a BPE
-          tokenizer, skip-gram word2vec with negative sampling, and Elo ratings. No libraries, so every number a
-          student sees is produced live in their own browser.
-        </p>
+        <p class="desc" style="margin-top:18px;">There is also a catalogue of 25 models. Each entry says what the model does, when to use it, <strong>when not to use it</strong> and what usually goes wrong. It comes with working code. I wrote every algorithm on the site from scratch in plain JavaScript. The numbers a student sees are computed live in the browser.</p>
 
         <div class="btn-row" style="margin-top:26px;">
           <a href="https://mltraining.org" class="btn btn-primary" target="_blank" rel="noopener">Open ML Academy</a>
@@ -171,40 +147,40 @@
             <div>
               <p class="title">Instructor, Data &amp; Analytics Breakout: Explainable Neural Trees</p>
               <p class="meta">Washington State University · May 2026 · joint session with a security engineering leader from Expedia Group</p>
-              <p class="desc">Designed and led the hands-on half of a workshop: students trained their own neural tree, then attacked a deployed model with sensor drift, stuck-at faults, and injected noise to see how an interpretable model fails differently from a black box. The session closed with a contribution sprint in which students opened pull requests against the neural-trees library. All slides, notebooks, and datasets are public.</p>
+              <p class="desc">I designed and led the practical half of the workshop. The students trained their own neural tree. Then they attacked a deployed model with sensor drift, stuck sensors and noise to see how it fails. At the end they opened pull requests on the neural-trees library. The slides, notebooks and datasets are public.</p>
               <div class="links"><a href="https://github.com/cgrtml/wsu-workshop-may15" target="_blank" rel="noopener">Workshop materials</a></div>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2019&ndash;20</div>
+            <div class="year">2019 to 20</div>
             <div>
-              <p class="title">Maker Engineer, hands-on STEM curriculum</p>
+              <p class="title">Maker Engineer, hands on STEM curriculum</p>
               <p class="meta">Özyeğin University, Istanbul</p>
-              <p class="desc">Led maker-space initiatives and built hands-on engineering curricula, mentoring more than 100 students and organizing community showcase events.</p>
+              <p class="desc">Led maker space work and wrote practical engineering courses. Mentored more than 100 students and organized community showcase events.</p>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2019&ndash;20</div>
+            <div class="year">2019 to 20</div>
             <div>
               <p class="title">Curriculum author and instructor, İnovaTİM AI and robotics program</p>
               <p class="meta">Turkish Exporters Assembly (TİM), nationwide</p>
-              <p class="desc">Wrote an eight-week image processing and artificial intelligence curriculum and an Arduino robotics curriculum covering basic electronics, C programming, and project work. The material was taught to university students, who then delivered it to high-school students across the country, so the curriculum reached its audience through other instructors rather than through me alone.</p>
+              <p class="desc">I wrote an eight week course on image processing and AI and a second one on robotics with Arduino. University students learned the material first and then taught it to high school students across the country.</p>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2018&ndash;19</div>
+            <div class="year">2018 to 19</div>
             <div>
               <p class="title">Educational platform engineering, Technology Transfer Office</p>
               <p class="meta">Istanbul Aydın University</p>
-              <p class="desc">Built and tested web-based educational platforms with video streaming and student-tracking systems, which is where the interest in measuring learning rather than delivering content started.</p>
+              <p class="desc">Built and tested web platforms for education with video and student tracking. My interest in measuring what students learn started here.</p>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2014&ndash;16</div>
+            <div class="year">2014 to 16</div>
             <div>
               <p class="title">Volunteer instructor, Arduino and Raspberry Pi robotics workshops</p>
               <p class="meta">Başakşehir Living Lab, Istanbul</p>
-              <p class="desc">Three hands-on workshops, roughly ten students each, teaching microcontroller programming and small robotics builds from wiring to working prototype.</p>
+              <p class="desc">Three workshops with about ten students each. They programmed microcontrollers and built small robots.</p>
             </div>
           </li>
         </ul>
@@ -226,7 +202,7 @@
             </div>
           </li>
           <li class="entry">
-            <div class="year">2020&ndash;2021</div>
+            <div class="year">2020 to 2021</div>
             <div>
               <p class="title">Local Lead &amp; Mentor, NASA Space Apps Challenge</p>
               <p class="meta">Istanbul · local lead for the 2020 and 2021 editions</p>
@@ -235,16 +211,12 @@
           <li class="entry">
             <div class="year">2020</div>
             <div>
-              <p class="title">National Winner, InovaTIM AI &amp; Robotics High-School Program</p>
+              <p class="title">National Winner, InovaTIM AI &amp; Robotics High School Program</p>
               <p class="meta">Recognized by KOSGEB and the Turkish Exporters Assembly; represented Turkey at the European Enterprise Promotion Awards</p>
             </div>
           </li>
         </ul>
-        <p class="desc" style="color:var(--muted);">
-          Across university programs, maker spaces, hackathons, and national competitions I have taught or mentored
-          more than 500 students. Judging and program-committee service is listed on the
-          <a href="speaking.html">Speaking &amp; Service</a> page.
-        </p>
+        <p class="desc" style="color:var(--muted);">In total I have taught or mentored more than 500 students. Judging and committee work is on the <a href="speaking.html">Speaking &amp; Service</a> page.</p>
 
         <h2 style="margin-top:44px;">Open Educational Software</h2>
         <ul class="entry-list">
@@ -252,7 +224,7 @@
             <div class="year">Web</div>
             <div>
               <p class="title">ML Academy</p>
-              <p class="meta">123 lessons · source-available · English and Turkish · no build step, no server</p>
+              <p class="meta">123 lessons · source available · English and Turkish · no build step, no server</p>
               <div class="links"><a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a><a href="https://github.com/cgrtml/ml-academy" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>
@@ -260,8 +232,8 @@
             <div class="year">PyPI</div>
             <div>
               <p class="title">neural-trees</p>
-              <p class="meta">Soft decision trees and hierarchical mixtures of experts, scikit-learn compatible, with 5&times;2cv F-test support</p>
-              <p class="desc">Used in my own coursework and workshops as the teaching vehicle for interpretable models, and open to student contributions.</p>
+              <p class="meta">Soft decision trees and hierarchical mixtures of experts, scikit-learn compatible, with 5&times;2cv F test support</p>
+              <p class="desc">I use it in my workshops to teach interpretable models. Students can contribute to it.</p>
               <div class="links"><a href="https://pypi.org/project/neural-trees/" target="_blank" rel="noopener">PyPI</a><a href="https://github.com/cgrtml/neural-trees" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>
@@ -269,8 +241,8 @@
             <div class="year">Web</div>
             <div>
               <p class="title">ML Playground</p>
-              <p class="meta">Side-by-side model comparison with significance testing</p>
-              <p class="desc">A classroom tool for comparing scikit-learn, XGBoost, LightGBM, CatBoost, TabNet, and neural-trees on the same split, with 5&times;2cv testing so students see when a difference is real.</p>
+              <p class="meta">Side by side model comparison with significance testing</p>
+              <p class="desc">Compares scikit-learn, XGBoost, LightGBM, CatBoost, TabNet and neural-trees on the same split. The 5&times;2cv test tells students when a difference is real.</p>
               <div class="links"><a href="https://cgrtml-neural-trees-app-s4xaiy.streamlit.app" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/cgrtml/ml-playground" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>
@@ -280,19 +252,19 @@
         <div class="cards">
           <div class="card">
             <h3>Introduction to Machine Learning</h3>
-            <p>Supervised and unsupervised learning, model selection, evaluation, and the statistical comparison of models. Undergraduate or first-year graduate.</p>
+            <p>Supervised and unsupervised learning, model selection, evaluation and statistical comparison of models. For undergraduates or first year graduate students.</p>
           </div>
           <div class="card">
             <h3>Deep Learning</h3>
-            <p>Backpropagation, optimization, regularization, convolutional and sequence models, representation learning, and transfer.</p>
+            <p>Backpropagation, optimization, regularization, convolutional and sequence models, representation learning and transfer.</p>
           </div>
           <div class="card">
             <h3>Large Language Models and Their Evaluation</h3>
-            <p>Tokenization through transformers, alignment, retrieval-augmented generation, hallucination, evaluation design, and red teaming.</p>
+            <p>Tokenization, transformers, alignment, retrieval augmented generation, hallucination, evaluation design and red teaming.</p>
           </div>
           <div class="card">
             <h3>Explainable and Trustworthy AI</h3>
-            <p>Interpretability methods, auditability, safety verification for autonomous systems, and AI governance under the EU AI Act and related standards.</p>
+            <p>Interpretability methods, auditing, safety checks for autonomous systems and AI regulation such as the EU AI Act.</p>
           </div>
         </div>
 

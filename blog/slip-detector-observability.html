@@ -41,30 +41,30 @@
                     background:var(--bg-alt);padding:16px 18px;margin:18px 0 26px;">
           <p style="margin:0 0 10px;"><strong>Correction, August 19, 2026.</strong>
           Everything below was measured on a robot that was tipping forward. The drive
-          wheels sat on the centre axle with the only caster at the rear, so nothing
+          wheels sat on the centre axle with the only caster at the rear so nothing
           carried the front half of the chassis. It rested on its front bottom edge at
-          13.30 degrees, which the ground-truth pose, the IMU orientation and the
-          accelerometer all reported, and which the geometry predicts at
+          13.30 degrees, which the ground truth pose, the IMU orientation and the
+          accelerometer all reported and which the geometry predicts at
           atan(0.033 / 0.1435) = 12.96 degrees.</p>
           <p style="margin:0 0 10px;">With a front caster added and the robot level,
           the same world at the same commanded speed produces no slip at all. The robot
           travels 9.64 m and the odometry reports 9.64 m, an error of 0.00 percent,
           against 6.44 m travelled and 9.61 m reported before. The slip this post is
           about was the chassis dragging, not the friction. The drag demanded traction
-          the surface could not supply, so the wheels turned while the body stayed
+          the surface could not supply so the wheels turned while the body stayed
           behind.</p>
           <p style="margin:0;">I am leaving the post up rather than deleting it. The
-          reasoning about ablations still holds, and the way this was missed is the more
-          useful lesson: every control arm was run correctly, and all of them assumed
+          reasoning about ablations still holds and the way this was missed is the more
+          useful lesson: every control arm was run correctly and all of them assumed
           the rig was what it claimed to be. Nothing in phase 1 ever measured the
           robot&rsquo;s own posture. The measurements are being repeated on a level
           robot.</p>
         </div>
 
         <p>I spent this summer on a small question. A wheeled robot drives onto a
-        low-friction patch. The wheels turn, the robot barely moves, and the
+        low friction patch. The wheels turn, the robot barely moves and the
         odometry keeps counting distance that was never travelled. Can the robot
-        notice, and can noticing help?</p>
+        notice and can noticing help?</p>
 
         <p>The first half went well. I built a detector over thirteen
         proprioceptive features, wheel and IMU signals only, nothing that would
@@ -73,7 +73,7 @@
         slow down in proportion to the probability of slipping. Position error
         dropped by 72 percent.</p>
 
-        <p>That number was wrong, and the way it was wrong is the reason I am
+        <p>That number was wrong and the way it was wrong is the reason I am
         writing this.</p>
 
         <h2>The control arm I almost did not run</h2>
@@ -85,7 +85,7 @@
         was 0.020 against 0.001.</p>
 
         <p>The 72 percent was real. It just did not belong to the detector. It
-        belonged to driving slower, which needs no model, no features, and no
+        belonged to driving slower, which needs no model, no features and no
         training data. I rewrote the result.</p>
 
         <p>The detector also turned out to be reading its training terrain rather
@@ -93,18 +93,18 @@
         probability everywhere, around 0.95, while the actual error per metre
         ranged from 0.459 to 0.002.</p>
 
-        <h2>Fixing the detector, and losing again</h2>
+        <h2>Fixing the detector and losing again</h2>
 
         <p>Training on four terrains fixed the transfer problem. Evaluated
-        leave-one-terrain-out, the new model beat the majority class on every
-        unseen terrain, and it finally responded to the ground under it: mean
+        leave one terrain out, the new model beat the majority class on every
+        unseen terrain and it finally responded to the ground under it: mean
         probability 0.272 on the slippery patch against 0.163 on the grippy one.</p>
 
         <p>Then I ran the ablation again. This time I could not use a single
         matched speed, because matching the commanded speed does not match
         progress. Under slip the same 0.28 m/s average moved the detector arm
         3.40 m in 24 seconds and the constant arm 6.39 m. So I measured constant
-        speed as a curve, four speeds from 0.10 to 0.40 m/s, and placed the
+        speed as a curve, four speeds from 0.10 to 0.40 m/s and placed the
         detector on it. The question became simple: at the same distance
         covered, does the detector make less error?</p>
 
@@ -118,17 +118,17 @@
         </table>
         </div>
 
-        <p>Four comparisons, four losses, and the two test terrains were both in
+        <p>Four comparisons, four losses and the two test terrains were both in
         the model&rsquo;s training set. The detector lost while running on its own
         data.</p>
 
         <p>One comparison looked like a win at first. My summary script
-        interpolated the constant-speed curve and reported the detector 19.9
+        interpolated the constant speed curve and reported the detector 19.9
         percent ahead. The curve is nearly vertical at that point, because on
         slippery ground going from 0.30 to 0.40 m/s buys 0.04 m of distance and
         five times the error. The interpolated reference was an artefact of that
         cliff. A real measured arm at the same distance was four times better.
-        The summary script is a measuring instrument too, and it needs checking
+        The summary script is a measuring instrument too and it needs checking
         like any other.</p>
 
         <h2>The question I should have asked first</h2>
@@ -137,7 +137,7 @@
         thing I wanted to estimate was visible at all. So I set up the sharpest
         version of that test. Two states with opposite consequences:</p>
 
-        <p>Stuck on the patch, ground-truth speed near zero, wheels spinning at
+        <p>Stuck on the patch, ground truth speed near zero, wheels spinning at
         0.4 m/s. Driving normally on solid ground at 0.4 m/s.</p>
 
         <p>The feature called wheel speed reads 0.4000 in the first case and
@@ -158,29 +158,29 @@
         <h2>What I take from it</h2>
 
         <p>Every intervention I tried lived downstream of a quantity that was
-        never observable: filter tuning, nonholonomic constraints, zero-velocity
+        never observable: filter tuning, nonholonomic constraints, zero velocity
         updates, adaptive covariance, better features, better policy, better
-        generalisation. None of them could work, and measuring each one was the
+        generalisation. None of them could work and measuring each one was the
         only way to find that out.</p>
 
         <p>The fix is not a better model. It is a channel that measures body
         velocity without asking the wheels. The simulation has a lidar that this
         entire phase never used. Scan matching gives exactly that. That is the
-        next measurement, and the first number I want is how much of the 279
+        next measurement and the first number I want is how much of the 279
         percent odometry error it removes.</p>
 
         <p>Two rules came out of this that need no detector at all. On slippery
         ground, do not command above roughly 0.30 m/s: above it the robot gains
         no distance and multiplies error by five. On grippy ground, do not slow
         down: it multiplies error per metre by seventeen. Four rows of a table
-        outperformed a thirteen-feature model.</p>
+        outperformed a thirteen feature model.</p>
 
         <h2>Limits</h2>
 
-        <p>This is simulation only, one differential-drive robot, one nominal
-        speed of 0.4 m/s, and friction values chosen to make the effect large
+        <p>This is simulation only, one differential drive robot, one nominal
+        speed of 0.4 m/s and friction values chosen to make the effect large
         rather than realistic. Three repetitions per arm. The observability
-        result is about this sensor set, wheel encoders and an IMU, and says
+        result is about this sensor set, wheel encoders and an IMU and says
         nothing about robots carrying anything else.</p>
 
         <p>The code is in a private repository while a provisional patent

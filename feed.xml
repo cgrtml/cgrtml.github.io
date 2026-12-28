@@ -5,92 +5,92 @@
     <title>Cagri Temel</title>
     <link>https://cagritemel.com/blog.html</link>
     <atom:link href="https://cagritemel.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Notes on explainable AI, AI safety, Chain-of-Thought reasoning, and building trustworthy AI products.</description>
+    <description>Posts by Cagri Temel on LLM agents, robots and decision trees.</description>
     <language>en</language>
     <lastBuildDate>Tue, 24 Nov 2026 21:15:00 GMT</lastBuildDate>
     <item>
-      <title>I Built a Read-Only Map of What an AI Agent Can Reach by Identity. I Need Two Teams to Run It.</title>
+      <title>I Built a Read Only Map of What an AI Agent Can Reach by Identity. I Need Two Teams to Run It.</title>
       <link>https://cagritemel.com/blog/what-an-ai-agent-can-reach-by-identity.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/what-an-ai-agent-can-reach-by-identity.html</guid>
       <pubDate>Tue, 24 Nov 2026 21:15:00 GMT</pubDate>
-      <description>An AI agent on an internet-facing host, running under a shared administrative identity, can reach network-isolated hosts without the firewall ever seeing it. A read-only tool that computes each agent's blast radius from exports a team already has, as a deterministic closure with the chain of evidence for every reached host, the counterfactual when the shared identity is split, and no language model anywhere in the computation. What I have, what I do not have, and the ask: two organisations to run it on their own machine over two weeks.</description>
+      <description>An AI agent that runs under a shared admin identity can reach machines the firewall was supposed to keep apart. I built a read only tool that maps this from exports a team already has. I am looking for two teams to run it on their own machines for two weeks.</description>
     </item>
     <item>
-      <title>I Measured an Agent Gate Without a Model in the Loop. Here Is What It Catches, and What It Costs.</title>
+      <title>I Measured an Agent Gate Without a Model in the Loop. Here Is What It Catches and What It Costs.</title>
       <link>https://cagritemel.com/blog/agent-gate-measured-without-a-model.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/agent-gate-measured-without-a-model.html</guid>
       <pubDate>Tue, 06 Oct 2026 18:00:00 GMT</pubDate>
-      <description>The paper behind ReasonGate, now on Zenodo. A provenance gate on tool calls, measured by replaying the fully hijacked agent through AgentDojo with no model at all: attack success from 95.6% to 3.1%, 34 points of the user's own tasks as the price, what it costs in front of real MCP servers, the fourteen defects found in my own gate, a coverage map next to another gateway, and the model that did not need it.</description>
+      <description>The paper behind reasongate. Attack success fell from 95.6% to 3.1% on AgentDojo and the price was 34 points of the normal tasks. The post also covers the fourteen defects I found in my own gate.</description>
     </item>
     <item>
-      <title>Four Ways to Grow a Classifier, and Why the Safest One Cannot Learn</title>
+      <title>Four Ways to Grow a Classifier and Why the Safest One Cannot Learn</title>
       <link>https://cagritemel.com/blog/four-ways-to-grow-a-classifier.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/four-ways-to-grow-a-classifier.html</guid>
       <pubDate>Thu, 01 Oct 2026 22:00:00 GMT</pubDate>
-      <description>My paper on arXiv: the obvious way to deepen a soft decision tree without changing its function leaves the new gates with a gradient that is exactly zero, not small, so the added level never learns. The proof, what it cost on Iris, Wine and Digits, why the cost is zero on two-class problems and tens of points on multi-class ones, and what the other three growth decisions actually buy.</description>
+      <description>One common way of deepening a soft decision tree gives the new gates a gradient of exactly zero. The added level never learns. The post explains the proof and what it cost on real datasets.</description>
     </item>
     <item>
       <title>I Built neural-trees. It Is Ready for Other People. Here Is What It Does and What It Does Not.</title>
       <link>https://cagritemel.com/blog/neural-trees-ready-for-other-people.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/neural-trees-ready-for-other-people.html</guid>
       <pubDate>Mon, 28 Sep 2026 18:00:00 GMT</pubDate>
-      <description>A scikit-learn compatible library of tree models that train by gradient descent: soft, multivariate and omnivariate trees, a hierarchical mixture of experts and a growing network. Every claim is regenerated in CI, every prediction comes with a path and a verified counterfactual, the model exports to JSON and ONNX, and the honest benchmark says where it loses.</description>
+      <description>What the library does, how each prediction comes with a path you can read and where it loses to other models.</description>
     </item>
     <item>
       <title>What I Measured After Hacker News Broke My LLM Agent Gate</title>
       <link>https://cagritemel.com/blog/hn-broke-my-llm-agent-gate.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/hn-broke-my-llm-agent-gate.html</guid>
       <pubDate>Tue, 15 Sep 2026 18:00:00 GMT</pubDate>
-      <description>In July a Show HN produced a working bypass and two people saying signature matching was the wrong method. They were right. What the rule layer actually catches on real attacks (19.8%), why 59% of the misses cannot be caught by any input filter, a provenance gate measured on AgentDojo (97% to 9% attack success, at a measured price in utility), five changes each re-measured, a model that did not need the gate, and a policy judge for the 59%.</description>
+      <description>In July people on Hacker News broke my gate and told me that signature matching was the wrong method. They were right. This is what I measured afterwards and what I changed.</description>
     </item>
     <item>
       <title>A Warehouse Robot Stops and a Worker Walks Into It. Can Anyone Find Out Why?</title>
       <link>https://cagritemel.com/blog/why-did-the-robot-stop.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/why-did-the-robot-stop.html</guid>
       <pubDate>Tue, 08 Sep 2026 18:00:00 GMT</pubDate>
-      <description>A robot stops, a worker collides with it, and the logs say what happened without saying why. How TRACE builds the audit trail into the decision architecture, the three metrics an outside engineer can compute from the log, and what it costs per cycle and per fleet.</description>
+      <description>A robot stops and a worker walks into it. The logs say what happened but they do not say why. The post explains how TRACE keeps the record an investigation needs.</description>
     </item>
     <item>
       <title>A Robot Ran 100 Metres in 8.64 Seconds in Beijing: So What Does That Number Mean?</title>
       <link>https://cagritemel.com/blog/robot-ran-faster-then-hit-the-barrier.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/robot-ran-faster-then-hit-the-barrier.html</guid>
       <pubDate>Thu, 27 Aug 2026 18:00:00 GMT</pubDate>
-      <description>The Games by the numbers, the specifications of the record-setting Tiangong Ultra, and the robots that hit the padded barrier after the finish line. Why stopping is harder than running, and why the binding limit changes from geometry to friction the moment the robot leaves the track.</description>
+      <description>The champion hit a padded barrier after the finish line. The post looks at the numbers of the robot and at why stopping is harder than running.</description>
     </item>
     <item>
-      <title>Can My Robot Tell What Ground It Is On? I Measured It, and the Answer Came Eight Seconds Late</title>
+      <title>Can My Robot Tell What Ground It Is On? I Measured It and the Answer Came Eight Seconds Late</title>
       <link>https://cagritemel.com/blog/signal-eight-seconds-late.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/signal-eight-seconds-late.html</guid>
       <pubDate>Thu, 27 Aug 2026 12:00:00 GMT</pubDate>
-      <description>Three tests on the precondition for a terrain classifier: what it does on unseen ground, whether the information is in the data at all, and when the answer arrives. It arrived 8.3 seconds into a crossing that takes about ten.</description>
+      <description>I tested whether a robot can tell from its own sensors that the ground is slippery. The information was in the data but it came 8.3 seconds into a ten second crossing. These numbers come from a rig I later found to be faulty.</description>
     </item>
     <item>
       <title>I Reviewed for Five Conferences This Year. The Same Paper Keeps Arriving.</title>
       <link>https://cagritemel.com/blog/the-same-paper-keeps-arriving.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/the-same-paper-keeps-arriving.html</guid>
       <pubDate>Tue, 25 Aug 2026 12:00:00 GMT</pubDate>
-      <description>Most submissions I score low are not wrong, they are unfalsifiable by the reader. Why correct ablations are blind to a fault in the substrate every arm shares, and the five questions I ask instead.</description>
+      <description>Most papers I score low are not wrong. The reader has no way to check them. I made the same mistake in my own slip study and the post lists the five questions I ask now.</description>
     </item>
     <item>
       <title>My Robot Was Tipping 13 Degrees. That Was the Whole Result.</title>
       <link>https://cagritemel.com/blog/rig-fault-tipping-robot.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/rig-fault-tipping-robot.html</guid>
       <pubDate>Fri, 21 Aug 2026 12:00:00 GMT</pubDate>
-      <description>A wheel-slip study invalidated by its own apparatus. Why four months of correct ablations could not catch it, and how slip was re-established on a controlled ramp.</description>
+      <description>My robot was resting on its front edge at 13.3 degrees and that produced the slip I was measuring. Why months of careful tests missed it and how I measured slip again.</description>
     </item>
     <item>
       <title>My Slip Detector Was Accurate. It Was Also Useless.</title>
       <link>https://cagritemel.com/blog/slip-detector-observability.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/slip-detector-observability.html</guid>
       <pubDate>Wed, 19 Aug 2026 12:00:00 GMT</pubDate>
-      <description>A slip detector scored 0.869 accuracy and cut position error by 72 percent. The control arm, driving slower with no detector at all, did better.</description>
+      <description>My detector scored 0.869 accuracy. Driving slower with no detector did better. The post carries a correction from August 19, 2026 about the tilted robot.</description>
     </item>
     <item>
       <title>Welcome: what I write about</title>
       <link>https://cagritemel.com/blog/welcome.html</link>
       <guid isPermaLink="true">https://cagritemel.com/blog/welcome.html</guid>
       <pubDate>Thu, 18 Jun 2026 12:00:00 GMT</pubDate>
-      <description>Why I started this blog and the topics I will cover: trustworthy AI, explainable reasoning, and lessons from building real AI products.</description>
+      <description>Why I started this blog and what I write about.</description>
     </item>
   </channel>
 </rss>

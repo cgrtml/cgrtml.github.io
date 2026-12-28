@@ -38,9 +38,9 @@
         <p class="meta" style="color:var(--muted);font-style:italic;margin-bottom:6px;">August 27, 2026</p>
         <h1 style="margin-bottom:.4em;">A Robot Ran 100 Metres in 8.64 Seconds in Beijing: So What Does That Number Mean?</h1>
 
-        <p>The second World Humanoid Robot Games closed in Beijing yesterday, and one number
+        <p>The second World Humanoid Robot Games closed in Beijing yesterday and one number
         made the headlines: 8.64 seconds, faster than Usain Bolt's 9.58. Let us go through
-        where that number came from, what it actually measures, and what happened right after
+        where that number came from, what it actually measures and what happened right after
         the finish line. The part after the finish line is at least as interesting as the
         record.</p>
 
@@ -65,7 +65,7 @@
             <tr><td>Countries</td><td>16</td></tr>
             <tr><td>Total events</td><td>51</td></tr>
             <tr><td>Of those, competitive events</td><td>30</td></tr>
-            <tr><td>Scenario-based events</td><td>21</td></tr>
+            <tr><td>Scenario based events</td><td>21</td></tr>
           </tbody>
         </table>
         </div>
@@ -78,15 +78,15 @@
 
         <h2>The Robot That Set the Record: Tiangong Ultra</h2>
 
-        <p>Tiangong Ultra stands about 1.8 metres and its reported mass is 55 kilograms, so it
+        <p>Tiangong Ultra stands about 1.8 metres and its reported mass is 55 kilograms so it
         is the height of an adult and less than half the weight of one. Its published design
-        points are low-inertia legs and high-power integrated joints, both of which are choices
+        points are low inertia legs and high power integrated joints, both of which are choices
         made for running long distances without shaking the structure apart.</p>
 
         <p>The machine has a history worth knowing. On 19 April 2025 it won the world's first
-        humanoid robot half-marathon in Beijing, covering 21.0975 kilometres in 2 hours 40
-        minutes 42 seconds. The winning human in that same race finished in 1 hour 2 minutes,
-        and only four robots made it inside the four-hour cutoff.</p>
+        humanoid robot half marathon in Beijing, covering 21.0975 kilometres in 2 hours 40
+        minutes 42 seconds. The winning human in that same race finished in 1 hour 2 minutes
+        and only four robots made it inside the four hour cutoff.</p>
 
         <p>Here are the three sprint times from this week, side by side.</p>
 
@@ -112,17 +112,17 @@
 
         <p>The Associated Press reported that several of the runners, the champion among them,
         <strong>crashed into a padded barrier</strong> after crossing the line. Sparks came off
-        some of them, and staff ran over with fire extinguishers to spray the machines lying on
+        some of them and staff ran over with fire extinguishers to spray the machines lying on
         the ground.</p>
 
         <p>This looks like a software failure and it is not one. As the arithmetic below shows,
-        the distance needed to stop from that speed is far longer than the run-off behind a
+        the distance needed to stop from that speed is far longer than the runoff behind a
         100&nbsp;metre finish line. The barrier is not an accident. It is part of the design.</p>
 
         <h2>Why Stopping Is Harder Than Running</h2>
 
         <p>Acceleration the robot produces for itself: the motors supply torque and the foot
-        pushes on the ground. Braking runs into two separate limits, and neither of them is
+        pushes on the ground. Braking runs into two separate limits and neither of them is
         motor power.</p>
 
         <p><strong>The first limit is friction.</strong> The braking force comes from friction
@@ -132,13 +132,13 @@
         coefficient near 1.0, roughly what a running shoe gets on a tartan track, it still
         needs about 6.8 metres of floor. Halve the friction and that becomes 13.7 metres.</p>
 
-        <p><strong>The second limit is geometry</strong>, and on good ground it is the one that
+        <p><strong>The second limit is geometry</strong> and on good ground it is the one that
         binds first. A walking machine can only decelerate as hard as it can plant a foot ahead
         of its own centre of mass, because a foot planted too far forward converts the braking
-        force into a face-plant. Take a humanoid with its centre of mass 0.8 metres up, placing
+        force into a faceplant. Take a humanoid with its centre of mass 0.8 metres up, placing
         a braking step 0.15 metres in front of it. That ratio caps the average deceleration near
-        0.19&nbsp;g, and killing 11.6&nbsp;m/s then needs something like 36 metres. Lunge
-        harder, land the foot 0.4 metres ahead, and you get 0.5&nbsp;g and roughly 14 metres.</p>
+        0.19&nbsp;g and killing 11.6&nbsp;m/s then needs something like 36 metres. Lunge
+        harder, land the foot 0.4 metres ahead and you get 0.5&nbsp;g and roughly 14 metres.</p>
 
         <div class="table-wrap">
         <table class="result-table">
@@ -158,18 +158,18 @@
 
         <h2>Why the Arithmetic Changes Off the Track</h2>
 
-        <p>On a speed-skating oval the friction is high, known and the same everywhere, so
+        <p>On a speed skating oval the friction is high, known and the same everywhere so
         geometry is what binds and the problem is well posed. The robot knows its own body and
         it knows the floor.</p>
 
         <p>In a warehouse it inverts. There is a wet patch by the loading door, dust on the
-        polished concrete, a steel plate somebody left out. Now friction is the term that moves,
+        polished concrete, a steel plate somebody left out. Now friction is the term that moves
         and the robot has to know its value <em>before</em> it commits to the braking step. So
         can it?</p>
 
         <h2>I Measured That Question on My Own Robot</h2>
 
-        <p>This year I measured exactly this on a much slower wheeled robot in ROS 2, and the
+        <p>This year I measured exactly this on a much slower wheeled robot in ROS 2 and the
         answer is not encouraging. The sensors available were wheel encoders and an IMU, that is
         an accelerometer and a gyroscope. The question: can the robot work out what the ground
         will give it from those two channels?</p>
@@ -190,59 +190,59 @@
         </div>
 
         <p>I tried thirteen features. The best one had an effect size of 0.56, which counts as
-        weak, and separated the two states at 0.552 balanced accuracy. Tossing a coin gets
+        weak and separated the two states at 0.552 balanced accuracy. Tossing a coin gets
         0.500.</p>
 
-        <p>The reason came out of the measurement itself. The features are derivative-based,
+        <p>The reason came out of the measurement itself. The features are derivative based,
         meaning they look at differences in acceleration. A robot stuck at constant wheel speed
         has zero acceleration. A robot cruising at constant speed also has zero acceleration.
         The two states look the same because the same thing is genuinely being measured. I then
-        tried a terrain classifier, and <a href="signal-eight-seconds-late.html">it answered 8.3
+        tried a terrain classifier and <a href="signal-eight-seconds-late.html">it answered 8.3
         seconds into a crossing that takes about ten</a>, which is after the moment the decision
         would have been useful.</p>
 
         <p>The size of the effect is worth writing down, because this is not a small error. On
-        a two-degree ramp, the slippery arm at 0.02 friction produced a 245 percent odometry
+        a two degree ramp, the slippery arm at 0.02 friction produced a 245 percent odometry
         error. The same command on the grippy control arm produced 0.34 percent. The robot is
         not slightly confused about where it is. It is wrong by more than the distance it
         covered.</p>
 
-        <p>A running humanoid needs that same quantity, faster, and before the foot lands rather
+        <p>A running humanoid needs that same quantity, faster and before the foot lands rather
         than after.</p>
 
         <h2>What to Watch For When Comparing These Numbers</h2>
 
         <p><strong>The Bolt comparison.</strong> 8.64 is smaller than 9.58, true. But a time
-        only means something together with the conditions that produced it, and almost none of
-        the conditions match here: the surface, the start, the mass, the energy budget, and
+        only means something together with the conditions that produced it and almost none of
+        the conditions match here: the surface, the start, the mass, the energy budget and
         whether any of the run has to generalise to a floor the machine has never seen.</p>
 
         <p><strong>The high jump comparison.</strong> A robot cleared 2.88 metres, against 0.95
-        metres at last year's games. The year-on-year jump is the real content. The comparison
+        metres at last year's games. The year on year jump is the real content. The comparison
         made in headlines, against Javier Sotomayor's 2.45 metres, is a category error, because
-        a standing jump and a jump with a run-up are two different events with different
+        a standing jump and a jump with a run up are two different events with different
         physics.</p>
 
         <p><strong>And one inconsistency I could not resolve.</strong> The same brand was
-        running a half-marathon at an average of 7.9 km/h sixteen months ago. It now appears in
+        running a half marathon at an average of 7.9 km/h sixteen months ago. It now appears in
         the 100 metres at an average of 41.7 km/h. These are different races and very probably
         different configurations, since an endurance run and a sprint do not want the same
-        machine. Even so, I could not find a technical account of how that five-fold jump was
+        machine. Even so, I could not find a technical account of how that five fold jump was
         achieved in a source I trust. If I find one I will add it here.</p>
 
         <p>None of this is me lecturing anyone. I published a slip result of my own at 0.869
-        accuracy with a 72 percent error reduction, and later had to
+        accuracy with a 72 percent error reduction and later had to
         <a href="rig-fault-tipping-robot.html">mark the whole section invalid</a>. The reason
         was that my robot had been driving nose down at 13.3 degrees, dragging the front edge of
-        its chassis, and that dragging was producing the slip I thought I was measuring. Nobody
+        its chassis and that dragging was producing the slip I thought I was measuring. Nobody
         asked me to quote that number out of context. I did that to myself.</p>
 
         <h2>The Measurement I Would Like the Games to Add</h2>
 
-        <p>One event would tell the field more than the whole sprint programme, and it is cheap
+        <p>One event would tell the field more than the whole sprint programme and it is cheap
         to set up.</p>
 
-        <p>Bring the robot to full speed, command a stop, and report two things: the stopping
+        <p>Bring the robot to full speed, command a stop and report two things: the stopping
         distance and the heading error once it is at rest. Then run the same test twice. Once on
         the competition floor, once on a surface the robot has never seen and has not been told
         about in advance. Publish both, the completed runs and the failed ones.</p>
@@ -259,7 +259,7 @@
         teleoperated run and a fully autonomous run do not measure the same thing. The reporting
         I can verify says the 400 metres, the 1,500 metres and the 4&times;100 metre relay ran as
         fully autonomous categories with no remote control. Several secondary sites say the same
-        about the 100 metres, but I could not confirm that in a source I trust, so I am not
+        about the 100 metres but I could not confirm that in a source I trust so I am not
         claiming it either way.</p>
 
         <p>Tiangong Ultra's 55 kilogram mass and 1.8 metre height also come from manufacturer
@@ -271,13 +271,13 @@
         <a href="https://en.wikipedia.org/wiki/World_Humanoid_Robot_Games" target="_blank" rel="noopener">World Humanoid Robot Games</a>
         record and
         <a href="https://www.aljazeera.com/sports/2026/8/25/chinese-robot-tiangong-clocks-sub-9-second-100-metres-in-beijing" target="_blank" rel="noopener">Al Jazeera</a>.
-        The finish-line crashes, the final time, the scenario tasks and the Hurst quote from the
+        The finish line crashes, the final time, the scenario tasks and the Hurst quote from the
         AP report as
         <a href="https://www.opb.org/article/2026/08/27/a-robot-sprinter-shatters-a-100-meter-record-again-as-sparks-fly-at-chinas-robot-competition/" target="_blank" rel="noopener">carried by OPB</a>.
-        The half-marathon time from
+        The half marathon time from
         <a href="https://technode.com/2025/04/21/beijing-hosts-worlds-first-half-marathon-for-humanoid-robots-tiangong-ultra-wins-in-two-hours-40-minutes/" target="_blank" rel="noopener">TechNode</a>.
         My own numbers come from a ROS 2 study in a private repository, held private while a
-        provisional patent application and a journal review are open; the measurement write-ups
+        provisional patent application and a journal review are open; the measurement writeups
         are <a href="signal-eight-seconds-late.html">here</a> and
         <a href="rig-fault-tipping-robot.html">here</a>.</p>
         <div class="giscus" style="margin-top:40px;"></div>

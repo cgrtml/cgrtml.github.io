@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research · Cagri Temel</title>
-  <meta name="description" content="Research and projects by Cagri Temel: explainable AI, safe Chain-of-Thought reasoning for autonomous robots, neural trees, and trustworthy AI systems." />
+  <meta name="description" content="Research of Cagri Temel on LLM agent security, interpretable models and checking what AI systems claim about themselves." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
@@ -38,183 +38,101 @@
     <section class="section">
       <div class="container">
         <h1>Research &amp; Projects</h1>
-        <p class="lead">Building explainable, safe, and trustworthy AI that ships into real systems.</p>
+        <p class="lead">I study how to check what an AI system claims about itself. The work covers LLM agents, robots and interpretable models.</p>
 
-        <h2 style="margin-top:40px;">Research Statement</h2>
+        <h2 style="margin-top:40px;">Research statement</h2>
         <div class="prose">
-        <p>
-          My work starts from one commitment: a claim an AI system makes about itself should be checkable by
-          someone else.
-        </p>
-        <p>
-          That commitment came out of a practical problem. Chain-of-Thought reasoning made language models look
-          inspectable, and then measurement showed the traces verbalize the actual decision process only 25 to 39%
-          of the time, degrading further exactly where the task is hard. In <a href="paper-ct-safr.html">CT-SAFR</a>
-          I took the position that this is not a problem to be solved by making explanations more honest, but one
-          to be routed around: safety layers that do not depend on the reasoning being faithful at all. In
-          <a href="paper-trace.html">TRACE</a> I took the other half, building the audit requirement into the
-          decision architecture so an incident can be reconstructed from sensor evidence rather than guessed at.
-          In my work on soft decision trees the same commitment appears as model choice, where five interpretable
-          parameters matched what seventeen opaque splits achieved, and where the comparison only counted because
-          a 5&times;2cv F-test said the difference was real.
-        </p>
-        <p>Three questions follow from this.</p>
-        <p>
-          <strong>First, what can be verified about a reasoning system without trusting its explanation?</strong>
-          I want to characterize which safety properties survive an unfaithful trace, and which quietly do not.
-        </p>
-        <p>
-          <strong>Second, what does auditability cost?</strong> TRACE reports sub-millisecond overhead in
-          simulation, which is a beginning, not an answer. The real question is the frontier: how much
-          traceability can a system carry before it changes the behavior being traced.
-        </p>
-        <p>
-          <strong>Third, how do we know a safety claim is true?</strong> Safety results are reported the way
-          accuracy results were reported twenty years ago, as single numbers on single runs. A 94% detection rate
-          on 500 samples and a 94% rate on 50 are not the same claim, and our field mostly writes them the same
-          way. This is also why the teaching platform I built puts statistical evidence at its center rather than
-          at the end.
-        </p>
+          <p>A claim that an AI system makes about itself should be checkable by someone else. All of my work starts from there.</p>
+          <p>It began with a practical problem. Chain of Thought reasoning made language models look easy to inspect. Published measurements then showed that reasoning models state their real decision process only 25 to 39% of the time and do worse on hard tasks. In <a href="paper-ct-safr.html">CT-SAFR</a> I accepted that the explanation may be wrong and put the physical safety checks outside the language model. In <a href="paper-trace.html">TRACE</a> I looked at the other end, where an investigator has to work out from the record what a robot did.</p>
+          <p>My current work is on LLM agents. An agent that reads untrusted text and calls real tools can be steered by that text. <a href="https://github.com/cgrtml/reasongate" target="_blank" rel="noopener">reasongate</a> decides on a tool call by looking at where its arguments came from. It does not ask the model whether the call is safe.</p>
+          <h3>Questions I want to work on</h3>
+          <p><strong>What can be verified about a reasoning system without trusting its explanation?</strong> Some safety properties should survive a false explanation. I want to know which ones do.</p>
+          <p><strong>What does it cost to be audited?</strong> A defense that blocks attacks also blocks some honest work. In reasongate the price was about a third of the normal tasks. I want to measure that trade on systems people use.</p>
+          <p><strong>How do we know a safety claim is true?</strong> A 94% detection rate on 500 samples and a 94% rate on 50 samples are different claims. Papers often report both as one number from one run. I want results that come with their uncertainty and with a control that could have proved them wrong.</p>
         </div>
 
-        <h2 style="margin-top:48px;">Focus Areas</h2>
-        <div class="cards">
-          <div class="card">
-            <h3>Explainable &amp; Trustworthy AI</h3>
-            <p>Frameworks that make AI decisions traceable and auditable, designed around emerging governance requirements such as the EU AI Act and ISO 13482.</p>
-            <div class="tags"><span class="tag">XAI</span><span class="tag">auditability</span></div>
-          </div>
-          <div class="card">
-            <h3>Safe Chain-of-Thought Reasoning</h3>
-            <p>Defense-in-depth verification across structural, physical, semantic, and interpretability layers that detects hallucinated or unsafe reasoning before a robot acts.</p>
-            <div class="tags"><span class="tag">LLM safety</span><span class="tag">robotics</span></div>
-          </div>
-          <div class="card">
-            <h3>Interpretable Machine Learning</h3>
-            <p>Neural-tree ensembles and other hybrid architectures for robust, explainable prediction under sensor noise and missing data.</p>
-            <div class="tags"><span class="tag">neural trees</span><span class="tag">robustness</span></div>
-          </div>
-          <div class="card">
-            <h3>Security of LLM Agents</h3>
-            <p>Defenses against prompt injection for agents that call real tools: gating each call by where its arguments came from, measured against a public benchmark with the utility cost reported next to the security number.</p>
-            <div class="tags"><span class="tag">prompt injection</span><span class="tag">agent security</span></div>
-          </div>
-          <div class="card">
-            <h3>Applied LLM Systems</h3>
-            <p>Retrieval-grounded LLM systems with cited answers and an evaluation harness that measures retrieval quality on the production path.</p>
-            <div class="tags"><span class="tag">RAG</span><span class="tag">evaluation</span></div>
-          </div>
-        </div>
-
-        <h2 style="margin-top:48px;">Selected Projects</h2>
+        <h2 style="margin-top:48px;">Projects</h2>
         <ul class="entry-list">
           <li class="entry">
-            <div class="year">2026&ndash;</div>
+            <div class="year">Since 2026</div>
             <div>
-              <p class="title">reasongate: Provenance-Based Tool-Call Gate for LLM Agents</p>
-              <p class="meta">Research &middot; open source (PyPI, Apache-2.0) &middot; <a href="https://doi.org/10.5281/zenodo.23178080" target="_blank" rel="noopener">Zenodo preprint</a></p>
-              <p class="desc">A zero-dependency, model-agnostic gate that checks where every argument of an agent's tool call came from before the call runs. It returns allow, flag or block with an audit record. Replaying AgentDojo's ground-truth hijacks with no model in the loop, argument taint cut attack success from 95.6% to 3.1% across 609 task pairs; About 66% of benign tasks still complete at that setting. That cost is reported next to the security number. On the NotInject over-defense benchmark it raised no false positives. Two fixes to the AgentDojo harness came out of the experiments.</p>
+              <p class="title">reasongate: a tool call gate for LLM agents</p>
+              <p class="meta">Research &middot; open source (PyPI, Apache 2.0) &middot; <a href="https://doi.org/10.5281/zenodo.23178080" target="_blank" rel="noopener">Zenodo preprint</a></p>
+              <p class="desc">It checks where every argument of a tool call came from before the call runs. The answer is allow, flag or block and every call leaves an audit record. I replayed the ground truth hijacks of AgentDojo with no model in the loop. Attack success fell from 95.6% to 3.1% across 609 task pairs and about 66% of the normal tasks still completed. It raised no false alarms on the NotInject benchmark. I also sent two fixes to AgentDojo from these experiments.</p>
               <div class="links"><a href="https://github.com/cgrtml/reasongate" target="_blank" rel="noopener">Code</a><a href="https://doi.org/10.5281/zenodo.23178080" target="_blank" rel="noopener">Preprint</a></div>
-              <div class="tags"><span class="tag">prompt injection</span><span class="tag">LLM agents</span><span class="tag">AgentDojo</span></div>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2026&ndash;</div>
+            <div class="year">Since 2026</div>
             <div>
-              <p class="title">safecot-ros2: Slip-Aware State Estimation and Safety Monitoring</p>
-              <p class="meta">Research &middot; ROS 2 Jazzy, Gazebo Harmonic &middot; code in a private repository, available on request</p>
-              <p class="desc">A measurement rig for wheel slip, ported from a ROS 1 Noetic and Gazebo Classic stack and containerized so every run is reproducible, with 22 unit tests and scripted experiment sweeps. Its first result did not survive: a rig fault found later had the robot resting on its front edge at 13.3 degrees, so the chassis dragged and manufactured the slip being measured. With the robot level, slip was re-established on a controlled low-friction ramp, where the robot travels 2.79&nbsp;m while its odometry reports 9.65&nbsp;m, against a high-friction control ramp that climbs the same slope with 0.34% error. Fusing an IMU with wheel odometry through <code>robot_localization</code> recovers 9&nbsp;mm of that 6.85&nbsp;m error. Every claim is measured against the simplest alternative before it is reported.</p>
+              <p class="title">safecot-ros2: wheel slip and state estimation</p>
+              <p class="meta">Research &middot; ROS 2 Jazzy, Gazebo Harmonic &middot; private repository, code on request</p>
+              <p class="desc">A ROS 2 rig for measuring wheel slip, moved over from ROS 1 and put in containers to make every run repeatable. My first result did not survive. The robot was resting on its front edge at 13.3 degrees and the dragging chassis made the slip I was measuring. After I fixed that I measured slip again on a controlled ramp with low friction. The robot travels 2.79&nbsp;m and its odometry reports 9.65&nbsp;m. On a control ramp with high friction the error is 0.34%. Adding an IMU through <code>robot_localization</code> recovers only 9&nbsp;mm of the 6.85&nbsp;m error.</p>
               <div class="links"><a href="blog/rig-fault-tipping-robot.html">The rig fault that invalidated the first result</a><a href="blog/slip-detector-observability.html">What the measurements showed</a></div>
-              <div class="tags"><span class="tag">ROS 2</span><span class="tag">state estimation</span><span class="tag">ablation</span><span class="tag">Gazebo</span></div>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2023–</div>
+            <div class="year">Since 2023</div>
             <div>
-              <p class="title">Vardenus: AI-driven PropTech &amp; LegalTech Platform</p>
-              <p class="meta">Co-Founder &amp; CTO, Hezarfen LLC · <a href="https://www.vardenus.com" target="_blank" rel="noopener">vardenus.com</a></p>
-              <p class="desc">A multi-sided rental platform connecting landlords, tenants and contractors (Next.js, AWS Lambda, MongoDB, Stripe Connect). My work: 28 merged pull requests across listing moderation, lease contracts, payments, scoring and subscription invoicing, plus security fixes in production APIs (an unauthenticated endpoint that returned live one-time codes, a direct-link bypass that exposed rejected listings and a payment endpoint with no ownership check).</p>
+              <p class="title">Vardenus: a rental platform</p>
+              <p class="meta">Cofounder &amp; CTO, Hezarfen LLC · <a href="https://www.vardenus.com" target="_blank" rel="noopener">vardenus.com</a></p>
+              <p class="desc">It connects landlords, tenants and contractors. It runs on Next.js, AWS Lambda, MongoDB and Stripe Connect. I have 28 merged pull requests on listings, leases, payments, scoring and invoicing. I also fixed security problems in the production APIs. One endpoint returned live one time codes without a login. A payment endpoint did not check who owned the record.</p>
               <div class="links"><a href="https://www.vardenus.com" target="_blank" rel="noopener">vardenus.com</a></div>
-              <div class="tags"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">PropTech</span><span class="tag">blockchain</span></div>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2025&ndash;</div>
+            <div class="year">Since 2025</div>
             <div>
-              <p class="title">OrthoAtlas: Clinical RAG Assistant for Orthodontics</p>
-              <p class="meta">Creator · <a href="https://orthoatlas.ai" target="_blank" rel="noopener">orthoatlas.ai</a> · production retrieval-augmented LLM system, evaluated in a Q1 journal</p>
-              <p class="desc">A retrieval-augmented assistant for orthodontics and dentistry that grounds every answer in clinical sources to minimize hallucination, with a case-analysis workflow and a clinician-in-the-loop design: the tool supports the decision, the clinician makes it. Built on Render, Supabase, Qdrant vector search and Voyage AI embeddings, and available in Turkish and English. An earlier GPT-4 Turbo version of the assistant, <strong>AlimGPT</strong>, built by our clinical lead, was evaluated in a blinded comparison against GPT-4o, Gemini and Llama published in <em>Dentistry Journal</em>; I co-authored the study and built OrthoAtlas afterwards as its sole engineer.</p>
+              <p class="title">OrthoAtlas: a clinical assistant for orthodontics</p>
+              <p class="meta">Creator · <a href="https://orthoatlas.ai" target="_blank" rel="noopener">orthoatlas.ai</a></p>
+              <p class="desc">It answers questions in orthodontics and dentistry from clinical sources and cites them. The clinician makes the decision. It works in Turkish and English. An earlier version called AlimGPT was built by our clinical lead on GPT 4 Turbo. It was compared with GPT 4o, Gemini and Llama in a blinded study in <em>Dentistry Journal</em>. I am a coauthor of that study. I built OrthoAtlas afterwards as its only engineer.</p>
               <div class="links"><a href="https://orthoatlas.ai" target="_blank" rel="noopener">orthoatlas.ai</a><a href="https://doi.org/10.3390/dj14040219" target="_blank" rel="noopener">Evaluation paper</a></div>
-              <div class="tags"><span class="tag">RAG</span><span class="tag">clinical AI</span><span class="tag">vector search</span><span class="tag">evaluation</span></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title">CT-SAFR: Safe &amp; Interpretable Chain-of-Thought for Robots</p>
+              <p class="title">CT-SAFR: checking a robot plan before it runs</p>
               <p class="meta">Research · presented at IEEE CAI 2026</p>
-              <p class="desc">A defense-in-depth, multi-layered verification framework addressing the faithfulness problem in Chain-of-Thought-enabled autonomous robots. It reported 94.2% hallucination detection and 96.4% combined detection across its four layers at sub-500&nbsp;ms latency in a warehouse-robot case study, and is covered by a pending U.S. provisional patent.</p>
-              <div class="links"><a href="paper-ct-safr.html">Summary &amp; results</a><a href="https://ieeexplore.ieee.org/document/11536646" target="_blank" rel="noopener">IEEE Xplore</a><a href="https://arxiv.org/abs/2609.09692" target="_blank" rel="noopener">arXiv:2609.09692</a></div>
-              <div class="tags"><span class="tag">CoT safety</span><span class="tag">verification</span></div>
+              <p class="desc">Four independent layers check the reasoning of a language model before a robot acts on it. The physical limits are checked outside the model. A convincing but wrong plan still has to pass them. Evaluated in simulation.</p>
+              <div class="links"><a href="paper-ct-safr.html">Summary</a><a href="https://ieeexplore.ieee.org/document/11536646" target="_blank" rel="noopener">IEEE Xplore</a><a href="https://arxiv.org/abs/2609.09692" target="_blank" rel="noopener">arXiv:2609.09692</a></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title">TRACE: Transparent Reasoning Architecture for Autonomous Robots</p>
+              <p class="title">TRACE: a record of why a robot acted</p>
               <p class="meta">Research · IEEE SoutheastCon 2026</p>
-              <p class="desc">A model-agnostic, four-layer decision framework that traces every autonomous action back to sensor evidence via documented causal chains, with high evidence-traceability and decision-reconstructability across simulated decision cycles.</p>
-              <div class="links"><a href="paper-trace.html">Summary &amp; results</a><a href="https://ieeexplore.ieee.org/document/11476455" target="_blank" rel="noopener">IEEE Xplore</a><a href="https://arxiv.org/abs/2609.02861" target="_blank" rel="noopener">arXiv:2609.02861</a></div>
-              <div class="tags"><span class="tag">explainability</span><span class="tag">autonomy</span></div>
+              <p class="desc">A decision framework with four layers that links every action of a robot back to the sensor evidence behind it. The paper also defines three metrics for how well a decision can be reconstructed. Evaluated in simulation.</p>
+              <div class="links"><a href="paper-trace.html">Summary</a><a href="https://ieeexplore.ieee.org/document/11476455" target="_blank" rel="noopener">IEEE Xplore</a><a href="https://arxiv.org/abs/2609.02861" target="_blank" rel="noopener">arXiv:2609.02861</a></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2026</div>
             <div>
-              <p class="title">ML Academy: an interactive curriculum that makes students prove what they learn</p>
-              <p class="meta">Creator · <a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a> · open source, English and Turkish</p>
-              <p class="desc">A free curriculum of 123 interactive lessons on machine learning, deep learning, and large language models, running entirely in the browser with no installation. Existing visual resources show models; this one asks the student to predict before seeing, to feel the need for a tool before it is introduced, and to prove a claim by executing the algorithm. Every algorithm engine (CART, random forests, boosting, MLP with backpropagation, SVM, soft decision trees, PCA, BPE, word2vec) was written from scratch, and a verification script re-derives every number quoted in every lesson.</p>
+              <p class="title">ML Academy: a free machine learning course</p>
+              <p class="meta">Creator · <a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a> · English and Turkish</p>
+              <p class="desc">123 interactive lessons on machine learning, deep learning and large language models that run in the browser. The student predicts first, then sees the result and then runs the algorithm. I wrote every algorithm from scratch, from decision trees to word2vec. A script recomputes every number quoted in the lessons.</p>
               <div class="links"><a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a><a href="https://github.com/cgrtml/ml-academy" target="_blank" rel="noopener">GitHub</a><a href="teaching.html">Teaching page</a></div>
-              <div class="tags"><span class="tag">CS education</span><span class="tag">interactive</span><span class="tag">open source</span></div>
             </div>
           </li>
           <li class="entry">
             <div class="year">2025</div>
             <div>
-              <p class="title">Explainable Neural Trees for Remaining-Useful-Life Prediction</p>
-              <p class="meta">Research · turbofan engine prognostics (NASA C-MAPSS)</p>
-              <p class="desc">An explainable neural-tree ensemble with "sensor-dropout augmentation" for robust remaining-useful-life prediction under sensor noise and missing data. It achieves strong accuracy with gradient-based feature-importance explanations and large gains in fault tolerance.</p>
-              <div class="tags"><span class="tag">prognostics</span><span class="tag">interpretability</span></div>
+              <p class="title">Explainable neural trees for engine life prediction</p>
+              <p class="meta">Research · NASA C-MAPSS data</p>
+              <p class="desc">An ensemble of neural trees that predicts the remaining useful life of a turbofan engine. It is trained with sensors dropped at random to handle noisy and missing sensors.</p>
             </div>
           </li>
         </ul>
-        <h2 style="margin-top:48px;">Open-Source Software</h2>
+        <h2 style="margin-top:48px;">Other software</h2>
         <ul class="entry-list">
-          <li class="entry">
-            <div class="year">Web</div>
-            <div>
-              <p class="title">ml-academy</p>
-              <p class="meta">123-lesson interactive ML curriculum · 165 visualizations · 387 cited references · source-available · English and Turkish</p>
-              <p class="desc">The engine and the content behind <a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a>. Content is stored as data rather than code, so a new lesson is an object, not a component. Ships with a verification script that re-derives every numeric claim, checks lesson structure, and renders all visualizations against a mock canvas.</p>
-              <div class="links"><a href="https://mltraining.org" target="_blank" rel="noopener">Live site</a><a href="https://github.com/cgrtml/ml-academy" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </li>
-          <li class="entry">
-            <div class="year">PyPI</div>
-            <div>
-              <p class="title">reasongate</p>
-              <p class="meta">Explainable, model-agnostic LLM security gate · Apache-2.0 · zero core dependencies · Python 3.9+</p>
-              <p class="desc">A self-hostable gate that inspects text going into and out of an LLM and returns an explainable allow, flag, or block decision with a machine-readable audit record for every call. It de-obfuscates common evasions before matching, scans retrieved context and tool output for indirect injection, and checks output for leaked secrets and a planted canary. Every block carries a reason. Install with <code>pip install reasongate</code>.</p>
-              <p class="shields"><img src="https://img.shields.io/pypi/v/reasongate?label=PyPI&color=1a2b4a" alt="PyPI version" loading="lazy" /><img src="https://img.shields.io/pepy/dt/reasongate?label=downloads&color=1a2b4a" alt="PyPI downloads" loading="lazy" /><img src="https://img.shields.io/github/stars/cgrtml/reasongate?label=stars&color=1a2b4a" alt="GitHub stars" loading="lazy" /></p>
-              <div class="links"><a href="https://pypi.org/project/reasongate/" target="_blank" rel="noopener">PyPI</a><a href="https://github.com/cgrtml/reasongate" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </li>
           <li class="entry">
             <div class="year">PyPI</div>
             <div>
               <p class="title">neural-trees</p>
-              <p class="meta">scikit-learn-compatible PyTorch · Soft Decision Trees, HMoE, 5×2cv F-test · MIT</p>
-              <p class="desc">A scikit-learn-compatible library of PyTorch implementations of soft decision trees and hierarchical mixtures of experts, with statistical model-comparison tests. Install with <code>pip install neural-trees</code>.</p>
+              <p class="meta">PyTorch · MIT license</p>
+              <p class="desc">Soft decision trees and hierarchical mixtures of experts in PyTorch with the interface of scikit-learn. It includes statistical tests for comparing models. Install it with <code>pip install neural-trees</code>.</p>
               <p class="shields"><img src="https://img.shields.io/pypi/v/neural-trees?label=PyPI&color=1a2b4a" alt="PyPI version" loading="lazy" /><img src="https://img.shields.io/pepy/dt/neural-trees?label=downloads&color=1a2b4a" alt="PyPI downloads" loading="lazy" /><img src="https://img.shields.io/github/stars/cgrtml/neural-trees?label=stars&color=1a2b4a" alt="GitHub stars" loading="lazy" /></p>
               <div class="links"><a href="https://pypi.org/project/neural-trees/" target="_blank" rel="noopener">PyPI</a><a href="https://github.com/cgrtml/neural-trees" target="_blank" rel="noopener">GitHub</a><a href="https://cgrtml-neural-trees-app-s4xaiy.streamlit.app" target="_blank" rel="noopener">Live demo</a></div>
             </div>
@@ -223,8 +141,8 @@
             <div class="year">GitHub</div>
             <div>
               <p class="title">cognitest-framework</p>
-              <p class="meta">LLM-assisted cognitive software-testing framework</p>
-              <p class="desc">An LLM-assisted test-automation framework exploring cognitive approaches to software testing, related to the verification ideas behind CT-SAFR.</p>
+              <p class="meta">Code for the TechRxiv preprint</p>
+              <p class="desc">A test automation framework where a language model proposes, ranks and repairs test cases. Some of its checking ideas went into CT-SAFR.</p>
               <div class="links"><a href="https://github.com/cgrtml/cognitest-framework" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>
@@ -232,8 +150,8 @@
             <div class="year">GitHub</div>
             <div>
               <p class="title">ml-playground</p>
-              <p class="meta">Interactive ML model-comparison playground</p>
-              <p class="desc">An interactive playground comparing scikit-learn, XGBoost, LightGBM, CatBoost, TabNet, and neural-trees side by side, with 5×2cv significance testing.</p>
+              <p class="meta">Interactive model comparison</p>
+              <p class="desc">Compares scikit-learn, XGBoost, LightGBM, CatBoost, TabNet and neural-trees on the same data with the 5&times;2cv significance test.</p>
               <div class="links"><a href="https://cgrtml-neural-trees-app-s4xaiy.streamlit.app" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/cgrtml/ml-playground" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>
@@ -241,8 +159,8 @@
             <div class="year">GitHub</div>
             <div>
               <p class="title">turbofan-explainable-neural-trees</p>
-              <p class="meta">Code · explainable neural trees for RUL prediction</p>
-              <p class="desc">Reference implementation of explainable neural-tree models for remaining-useful-life prediction on the NASA C-MAPSS benchmark.</p>
+              <p class="meta">NASA C-MAPSS data</p>
+              <p class="desc">The code for the engine life project above.</p>
               <div class="links"><a href="https://cgrtml-turbofan-explainable-neural-trees-app-wpwpsy.streamlit.app" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/cgrtml/turbofan-explainable-neural-trees" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>

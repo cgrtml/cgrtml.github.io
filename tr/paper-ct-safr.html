@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CT-SAFR: Otonom Robotlar için Güvenli ve Yorumlanabilir Chain-of-Thought · Cagri Temel</title>
-  <meta name="description" content="CT-SAFR, otonom bir robot harekete geçmeden önce Chain-of-Thought akıl yürütmesini denetleyen dört katmanlı doğrulama çerçevesi. IEEE CAI 2026, s. 598-603. Özet, sonuçlar ve künye." />
+  <title>CT-SAFR: Güvenli ve Yorumlanabilir Düşünce Zinciri · Cagri Temel</title>
+  <meta name="description" content="CT-SAFR, robot harekete geçmeden önce dil modelinin akıl yürütmesini dört katmanda denetler. IEEE CAI 2026." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
@@ -38,13 +38,13 @@
     <section class="section">
       <div class="container">
         <p class="crumb"><a href="publications.html">Yayınlar</a> / CT-SAFR</p>
-        <h1>CT-SAFR: Otonom Robotlar için Güvenli ve Yorumlanabilir Chain-of-Thought Akıl Yürütme</h1>
-        <p class="lead">Güvenilir yapay zeka tabanlı robotik karar verme için çok katmanlı bir doğrulama çerçevesi.</p>
+        <h1>CT-SAFR: Otonom Robotlar için Güvenli ve Yorumlanabilir Chain of Thought Akıl Yürütme</h1>
+        <p class="lead">Dil modelinin planı ile o planı uygulayacak robot arasında dört denetim katmanı.</p>
 
         <p class="paper-cite">
-          <span class="authors">C. Temel</span>, &ldquo;CT-SAFR: Safe and Interpretable Chain-of-Thought Reasoning for
-          Autonomous Robots: A Multi-Layered Verification Framework for Trustworthy AI-Driven Robotic Decision
-          Making,&rdquo; <em>2026 IEEE Conference on Artificial Intelligence (CAI)</em>, IEEE, Mayıs 2026, s. 598&ndash;603,
+          <span class="authors">C. Temel</span>, &ldquo;CT-SAFR: Safe and Interpretable Chain of Thought Reasoning for
+          Autonomous Robots: A Multi Layered Verification Framework for Trustworthy AI Driven Robotic Decision
+          Making,&rdquo; <em>2026 IEEE Conference on Artificial Intelligence (CAI)</em>, IEEE, Mayıs 2026, s. 598 ile 603,
           doi: 10.1109/CAI68641.2026.11536646. Kabul edilen sürüm arXiv'de: arXiv:2609.09692.
         </p>
 
@@ -75,51 +75,28 @@
         </details>
 
         <h2 style="margin-top:44px;">Problem</h2>
-        <p class="desc">
-          Chain-of-Thought yönlendirmesi, bir dil modelinin robot görevini açık adımlarla planlamasını sağlıyor ve
-          bu adımlar modelin ne yaptığının açıklaması gibi duruyor. Son çalışmalar çoğu zaman öyle olmadığını
-          gösteriyor: akıl yürütme modelleri gerçek karar süreçlerini yalnızca %25 ila %39 oranında sözelleştiriyor
-          ve zor görevlerde sadakat %44 daha düşüyor, yani tam da robotun denetime en çok ihtiyaç duyduğu yerde.
-          Sadakatsiz bir akıl yürütme zincirine göre hareket eden bir robot ekipmana, çevreye veya bir insana zarar
-          verebilir; mevcut doğrulama yöntemleri bu hata tipini yakalamıyor.
-        </p>
+        <p class="desc">Bir dil modeli robotun görevini yazılı adımlarla planlayabilir. Bu adımlar modelin ne yaptığının açıklaması gibi durur. Son çalışmalar çoğu zaman öyle olmadığını gösteriyor. Akıl yürüten modeller gerçek karar süreçlerini yalnızca %25 ile %39 arasında dile getiriyor. Zor görevlerde bu oran %44 daha düşüyor. Robotun denetime en çok ihtiyaç duyduğu görevler de bunlar. Yanlış bir akıl yürütmeye göre hareket eden robot ekipmana ya da bir insana zarar verebilir.</p>
 
         <h2 style="margin-top:36px;">Yaklaşım</h2>
-        <p class="desc">
-          CT-SAFR, akıl yürütme zincirini güvenilecek bir açıklama olarak değil, denetlenecek bir artefakt olarak
-          ele alıyor. Hiçbir tek tekniğin güvenliği garanti edemeyeceğini varsayıyor: dört bağımsız katman sırayla
-          çalışıyor ve herhangi biri robotu geri çekilme moduna gönderebiliyor (muhafazakâr çalışma, düşürülmüş
-          otonomi, güvenli duruma geçiş veya insana devretme).
-        </p>
+        <p class="desc">CT-SAFR akıl yürütme zincirine güvenmez, onu denetler. Tek bir teknik güvenliği garanti edemez. Bu yüzden birbirinden bağımsız dört katman sırayla çalışır. Herhangi biri planı durdurup robotu geri çekilme moduna alabilir. Bu mod daha yavaş çalışma, daha az otonomi, güvenli duruş ya da insana devretme olabilir.</p>
         <div class="table-wrap">
         <table class="result-table">
           <thead><tr><th>Katman</th><th>Ne denetliyor</th></tr></thead>
           <tbody>
-            <tr><td>1. Yapısal doğrulama</td><td>Anlamdan bağımsız mantıksal tutarlılık: döngüsel bağımlılıklar, dayanaksız iddialar, kopan çıkarım, bozuk akıl yürütme biçimi</td></tr>
-            <tr><td>2. Fiziksel kısıt doğrulama</td><td>Eklem limitleri, hızlar, ivmeler, çarpışma sınırları, kuvvet eşikleri, çalışma zarfı; dil modelinin dışında denetleniyor, böylece ikna edici ama yanlış bir zincir bu sınırı geçemiyor</td></tr>
-            <tr><td>3. Anlamsal tutarlılık</td><td>k&nbsp;=&nbsp;5 farklı akıl yürütme yolu üzerinde öz-tutarlılık kod çözme; %80 üzeri uzlaşma yürütülüyor, %50-80 muhafazakâr davranışı tetikliyor, %50 altı insana çıkıyor</td></tr>
-            <tr><td>4. Yorumlanabilirlik arayüzü</td><td>Karar görselleştirmesi, güven raporlaması ve insan operatör için denetim kaydı</td></tr>
+            <tr><td>1. Yapısal doğrulama</td><td>Yalnızca mantık. Döngüsel bağımlılıklar, dayanaksız iddialar, kopuk adımlar ve bozuk akıl yürütme</td></tr>
+            <tr><td>2. Fiziksel kısıt doğrulama</td><td>Eklem limitleri, hızlar, ivmeler, çarpışma sınırları ve kuvvet limitleri. Bunlar dil modelinin dışında denetlenir</td></tr>
+            <tr><td>3. Anlamsal tutarlılık</td><td>Beş akıl yürütme yolu örneklenip karşılaştırılır. Uzlaşma %80 üzerindeyse plan çalışır, %50 ile %80 arasında temkinli çalışır, %50 altında insana gider</td></tr>
+            <tr><td>4. Yorumlanabilirlik arayüzü</td><td>Kararın görünümü, güven raporu ve operatör için denetim kaydı</td></tr>
           </tbody>
         </table>
         </div>
-        <p class="desc">
-          Tasarımın kilit noktası 2. katman: akıl yürütme sürecinden kasıtlı olarak bağımsız. Yani fiziksel
-          güvenlik, akıl yürütme zincirinin sadık olmasına hiç bağlı değil. Çerçeve sadakat problemini çözmek
-          zorunda kalmadan böyle karşılıyor.
-        </p>
+        <p class="desc">Benim için en önemlisi 2. katman. Akıl yürütmeye hiç bağlı değil. Modelin açıklaması yanlış olsa da fiziksel güvenlik korunur.</p>
 
         <h2 style="margin-top:36px;">Değerlendirme</h2>
-        <p class="desc">
-          Çerçeve simülasyonda değerlendirildi. Değerlendirmenin tamamı ve sınırları makalede.
-        </p>
+        <p class="desc">Çerçeve simülasyonda değerlendirildi. Değerlendirme ve sınırları makalede.</p>
 
-        <h2 style="margin-top:36px;">Bağlantılı kendi çalışmam</h2>
-        <p class="desc">
-          CT-SAFR, LLM destekli yazılım testi için yazdığım çok katmanlı doğrulama çerçevesi
-          <a href="https://github.com/cgrtml/cognitest-framework" target="_blank" rel="noopener">CogniTest</a>'in
-          tekniklerini robotiğin fiziksel dayanak ve gerçek zaman kısıtlarına uyarlıyor. Aynı problemin
-          denetlenebilirlik tarafı <a href="paper-trace.html">TRACE</a>'te ele alınıyor.
-        </p>
+        <h2 style="margin-top:36px;">İlgili çalışmalar</h2>
+        <p class="desc">Denetimlerin bir kısmı, dil modelleriyle yazılım testi için yazdığım önceki çerçeve <a href="https://github.com/cgrtml/cognitest-framework" target="_blank" rel="noopener">CogniTest</a> projesinden geliyor. Problemin kayıt tutma tarafı <a href="paper-trace.html">TRACE</a> çalışmasında.</p>
 
         <div class="btn-row" style="margin-top:30px;">
           <a href="publications.html" class="btn btn-ghost">&larr; Tüm yayınlar</a>

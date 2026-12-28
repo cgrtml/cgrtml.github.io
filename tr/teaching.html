@@ -38,15 +38,10 @@
     <section class="section">
       <div class="container">
         <h1>Eğitim &amp; Topluma Katkı</h1>
-        <p class="lead">Makine öğrenmesini araştırma yaptığım gibi öğretiyorum: bir iddia, biri onu test edene kadar sayılmaz. Aşağıdakilerin tamamı ücretsiz, açık kaynak ve sıfırdan başlayanlar için tasarlandı.</p>
+        <p class="lead">Dersler, atölyeler ve mentorluk. Materyal ücretsiz ve sıfırdan başlayanlar için yazıldı.</p>
 
         <h2 style="margin-top:44px;">ML Academy &middot; <a href="https://mltraining.org" target="_blank" rel="noopener">mltraining.org</a></h2>
-        <p class="desc">
-          ML Academy; makine öğrenmesini, derin öğrenmeyi ve büyük dil modellerini tamamen tarayıcıda öğreten,
-          ücretsiz ve eksiksiz bir interaktif müfredat. Video yok, kurulum yok, başlamak için hesap gerekmiyor,
-          ücret yok. Pedagojiyi ben tasarladım, 123 dersin tamamını ben yazdım, arkasındaki bütün algoritma
-          motorlarını ve görselleri ben yazdım. Projenin kaynak kodu herkese açık ve hem Türkçe hem İngilizce çalışıyor.
-        </p>
+        <p class="desc">ML Academy; makine öğrenmesi, derin öğrenme ve büyük dil modelleri üzerine ücretsiz bir kurs. Tarayıcıda çalışıyor. Kurulum ve ücret yok, başlamak için hesap da gerekmiyor. Kursu ben tasarladım. 123 dersi, algoritmaları ve görselleri ben yazdım. Kaynak kodu herkese açık. Kurs Türkçe ve İngilizce.</p>
 
         <div class="stats" style="margin-top:24px;">
           <a class="stat" href="https://mltraining.org" target="_blank" rel="noopener"><div class="num">123</div><div class="lbl">5 rotada ders</div></a>
@@ -56,34 +51,24 @@
         </div>
 
         <h3 style="margin-top:34px;">Neden var</h3>
-        <p class="desc">
-          Makine öğrenmesi için iyi interaktif kaynaklar var: TensorFlow Playground, Distill, Seeing Theory,
-          Poloclub açıklayıcıları. Hepsinin ortak bir açığı var: gösteriyorlar ama öğrenip öğrenmediğinizi hiç
-          ölçmüyorlar. Kaydırıcıyı çekiyorsunuz, "güzelmiş" deyip geçiyorsunuz. ML Academy tam bu açığı kapatmak
-          için kuruldu ve mekanizması doğrudan istatistiksel model karşılaştırma disiplininden geliyor:
-          <strong>diğerleri makine öğrenmesini gösteriyor, burası kanıtlatıyor</strong>.
-        </p>
+        <p class="desc">Makine öğrenmesi için TensorFlow Playground, Distill ve Seeing Theory gibi çok iyi etkileşimli kaynaklar var. İşlerin nasıl yürüdüğünü gösteriyorlar. Öğrenip öğrenmediğinize ise bakmıyorlar. ML Academy'yi bu kısım için kurdum. Fikir, modelleri istatistiksel testlerle karşılaştırma çalışmamdan geliyor.</p>
 
         <div class="cards" style="margin-top:22px;">
           <div class="card">
             <h3>Görmeden önce tahmin et</h3>
-            <p>Animasyon çalışmadan önce öğrenci bir cevaba bağlanıyor. Tutturma oranı bir kalibrasyon skoruna dönüşüyor; bu, sezginin nerede güvenilmez olduğunu gösteren tek sayı.</p>
-            <div class="tags"><span class="tag">üretim etkisi</span><span class="tag">kalibrasyon</span></div>
+            <p>Öğrenci animasyon çalışmadan önce cevabını veriyor. Tutturma oranı, sezginin nerede yanıldığını gösteren bir kalibrasyon skoruna dönüşüyor.</p>
           </div>
           <div class="card">
             <h3>Araçtan önce ihtiyacı hisset</h3>
-            <p>Kimseye "anlamlılık testi önemlidir" denmiyor. Öğrenci modeli kuruyor, sayıya güveniyor, sonra veriyi farklı tohumla yeniden bölüp sıralamanın ters döndüğünü görüyor. Test ancak ondan sonra geliyor.</p>
-            <div class="tags"><span class="tag">5&times;2cv F-testi</span><span class="tag">McNemar</span></div>
+            <p>Öğrenci bir model kuruyor ve skoruna güveniyor. Sonra veri başka bir tohumla yeniden bölünüyor ve sıralama değişiyor. Anlamlılık testi bundan sonra geliyor.</p>
           </div>
           <div class="card">
             <h3>Çalıştırarak kanıtla</h3>
-            <p>Dersler algoritma hakkında bir soruyla değil, algoritmanın kendisiyle bitiyor. Öğrenci boşlukları dolduruyor ve ÇALIŞTIR'a basıyor. Yanlış cevaplar reddedilmiyor, çalıştırılıyor: eksi yerine artı yazınca gradient ascent olup kaybın patlamasını ekranda görüyorsunuz.</p>
-            <div class="tags"><span class="tag">çalıştırılabilir</span><span class="tag">Pyodide</span></div>
+            <p>Dersler algoritmanın koduyla bitiyor. Öğrenci boşlukları doldurup çalıştırıyor. Yanlış cevap da çalışıyor. Eksi yerine artı yazınca kaybın nasıl patladığını görüyorsunuz.</p>
           </div>
           <div class="card">
             <h3>Testten geçmemiş sayı yok</h3>
-            <p>Derste geçen her sayı, yayına çıkmadan önce bir doğrulama betiğiyle yeniden hesaplanıyor. <code>./dogrula.sh</code> sayısal iddiaları, her dersin yapısını ve bütün görsellerin sahte tuval üzerinde hatasız çizildiğini kontrol ediyor.</p>
-            <div class="tags"><span class="tag">yeniden üretilebilir</span><span class="tag">doğrulanmış</span></div>
+            <p>Yayından önce bir betik derslerdeki her sayıyı yeniden hesaplıyor. Her dersin yapısını da kontrol ediyor ve hataları yakalamak için bütün görselleri çiziyor.</p>
           </div>
         </div>
 
@@ -100,7 +85,7 @@
             <div class="year">Rota 1</div>
             <div>
               <p class="title">Klasik makine öğrenmesi (37 ders)</p>
-              <p class="desc">k-NN, karar ağaçları, rastgele ormanlar, boosting, lojistik regresyon, SVM, yumuşak karar ağaçları, kümeleme, PCA ve manifold yöntemleri.</p>
+              <p class="desc">kNN, karar ağaçları, rastgele ormanlar, boosting, lojistik regresyon, SVM, yumuşak karar ağaçları, kümeleme, PCA ve manifold yöntemleri.</p>
             </div>
           </li>
           <li class="entry">
@@ -126,15 +111,7 @@
           </li>
         </ul>
 
-        <p class="desc" style="margin-top:18px;">
-          Derslerin yanında 25 modellik bir katalog var. Her kayıt modelin ne yaptığını, nasıl çalıştığını, ne zaman
-          kullanılacağını, <strong>ne zaman kullanılmayacağını</strong>, çalışan kodu, kilit hiperparametreleri ve
-          klasik tuzağı anlatıyor. Sitedeki bütün algoritmalar sıfırdan, saf JavaScript ile yazıldı: Gini kazançlı
-          CART, bootstrap ve rastgele özellik seçimli rastgele orman, gradient boosting, geri yayılımlı MLP, doğrusal
-          SVM, yumuşak karar ağaçları, k-means, Jacobi özçözümlü PCA, BPE tokenleştirici, negatif örneklemeli
-          skip-gram word2vec ve Elo. Kütüphane kullanılmıyor, yani öğrencinin gördüğü her sayı kendi tarayıcısında
-          canlı üretiliyor.
-        </p>
+        <p class="desc" style="margin-top:18px;">Ayrıca 25 modellik bir katalog var. Her kayıt modelin ne yaptığını, ne zaman kullanılacağını, <strong>ne zaman kullanılmayacağını</strong> ve genelde neyin ters gittiğini anlatıyor. Çalışan kodu da yanında. Sitedeki bütün algoritmaları sıfırdan JavaScript ile yazdım. Öğrencinin gördüğü sayılar tarayıcıda canlı hesaplanıyor.</p>
 
         <div class="btn-row" style="margin-top:26px;">
           <a href="https://mltraining.org" class="btn btn-primary" target="_blank" rel="noopener">ML Academy'yi aç</a>
@@ -148,40 +125,40 @@
             <div>
               <p class="title">Eğitmen, Data &amp; Analytics Breakout: Açıklanabilir Neural Trees</p>
               <p class="meta">Washington State University · Mayıs 2026 · Expedia Group'tan bir güvenlik mühendisliği lideriyle ortak oturum</p>
-              <p class="desc">Atölyenin uygulamalı yarısını tasarlayıp yürüttüm: öğrenciler kendi neural tree modellerini eğitti, ardından yayına alınmış bir modele sensör kayması, takılı kalan sensör ve gürültü enjeksiyonuyla saldırıp yorumlanabilir bir modelin kara kutudan nasıl farklı bozulduğunu gördü. Oturum, öğrencilerin neural-trees kütüphanesine pull request açtığı bir katkı sprintiyle kapandı. Bütün slaytlar, defterler ve veri setleri açık.</p>
+              <p class="desc">Atölyenin uygulamalı yarısını tasarlayıp yürüttüm. Öğrenciler kendi sinir ağaçlarını eğitti. Sonra yayındaki bir modele sensör kayması, takılı sensör ve gürültüyle saldırıp nasıl bozulduğunu gördüler. Sonunda neural-trees kütüphanesine pull request açtılar. Slaytlar, defterler ve veri kümeleri herkese açık.</p>
               <div class="links"><a href="https://github.com/cgrtml/wsu-workshop-may15" target="_blank" rel="noopener">Atölye materyalleri</a></div>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2019&ndash;20</div>
+            <div class="year">2019 ile 20</div>
             <div>
               <p class="title">Maker Mühendisi, uygulamalı STEM müfredatı</p>
               <p class="meta">Özyeğin Üniversitesi, İstanbul</p>
-              <p class="desc">Maker-space girişimlerini yönettim ve uygulamalı mühendislik müfredatı kurdum; 100'den fazla öğrenciye mentorluk yapıp topluluk tanıtım etkinlikleri düzenledim.</p>
+              <p class="desc">Maker atölyesi çalışmalarını yürüttüm ve uygulamalı mühendislik dersleri yazdım. 100'den fazla öğrenciye mentorluk yaptım ve tanıtım etkinlikleri düzenledim.</p>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2019&ndash;20</div>
+            <div class="year">2019 ile 20</div>
             <div>
               <p class="title">Müfredat yazarı ve eğitmen, İnovaTİM yapay zeka ve robotik programı</p>
               <p class="meta">Türkiye İhracatçılar Meclisi (TİM), ülke geneli</p>
-              <p class="desc">Sekiz haftalık görüntü işleme ve yapay zeka müfredatını, ayrıca temel elektronik, C programlama ve proje çalışmasını kapsayan Arduino robotik müfredatını yazdım. Materyal üniversite öğrencilerine anlatıldı, onlar da ülke genelinde lise öğrencilerine aktardı; yani müfredat bana değil başka eğitmenlere dayanarak ölçeklendi.</p>
+              <p class="desc">Görüntü işleme ve yapay zeka üzerine sekiz haftalık bir ders ve Arduino ile robotik üzerine ikinci bir ders yazdım. Materyali önce üniversite öğrencileri öğrendi, sonra ülke genelinde lise öğrencilerine anlattılar.</p>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2018&ndash;19</div>
+            <div class="year">2018 ile 19</div>
             <div>
               <p class="title">Eğitim platformu mühendisliği, Teknoloji Transfer Ofisi</p>
               <p class="meta">İstanbul Aydın Üniversitesi</p>
-              <p class="desc">Video akışı ve öğrenci takip sistemleri içeren web tabanlı eğitim platformları kurup test ettim. İçerik sunmak yerine öğrenmeyi ölçme ilgisi burada başladı.</p>
+              <p class="desc">Video ve öğrenci takibi olan web tabanlı eğitim platformları kurup test ettim. Öğrencinin ne öğrendiğini ölçme merakım burada başladı.</p>
             </div>
           </li>
           <li class="entry">
-            <div class="year">2014&ndash;16</div>
+            <div class="year">2014 ile 16</div>
             <div>
               <p class="title">Gönüllü eğitmen, Arduino ve Raspberry Pi robotik atölyeleri</p>
               <p class="meta">Başakşehir Living Lab, İstanbul</p>
-              <p class="desc">Her biri yaklaşık on öğrenciyle üç uygulamalı atölye: mikrodenetleyici programlama ve küçük robotik yapımı, kablolamadan çalışan prototipe kadar.</p>
+              <p class="desc">Yaklaşık onar öğrenciyle üç atölye. Öğrenciler mikrodenetleyici programladı ve küçük robotlar yaptı.</p>
             </div>
           </li>
         </ul>
@@ -203,7 +180,7 @@
             </div>
           </li>
           <li class="entry">
-            <div class="year">2020&ndash;2021</div>
+            <div class="year">2020 ile 2021</div>
             <div>
               <p class="title">Yerel Lider &amp; Mentor, NASA Space Apps Challenge</p>
               <p class="meta">İstanbul · 2020 ve 2021 edisyonlarında yerel liderlik</p>
@@ -217,11 +194,7 @@
             </div>
           </li>
         </ul>
-        <p class="desc" style="color:var(--muted);">
-          Üniversite programları, maker alanları, hackathonlar ve ulusal yarışmalar boyunca 500'den fazla öğrenciye
-          ders verdim veya mentorluk yaptım. Jürilik ve program komitesi görevleri
-          <a href="speaking.html">Konuşmalar &amp; Görevler</a> sayfasında listeleniyor.
-        </p>
+        <p class="desc" style="color:var(--muted);">Toplamda 500'den fazla öğrenciye ders verdim ya da mentorluk yaptım. Jüri ve komite görevleri <a href="speaking.html">Konuşmalar &amp; Görevler</a> sayfasında.</p>
 
         <h2 style="margin-top:44px;">Açık Kaynak Eğitim Yazılımları</h2>
         <ul class="entry-list">
@@ -237,8 +210,8 @@
             <div class="year">PyPI</div>
             <div>
               <p class="title">neural-trees</p>
-              <p class="meta">Yumuşak karar ağaçları ve hiyerarşik uzman karışımları; scikit-learn uyumlu, 5&times;2cv F-testi desteğiyle</p>
-              <p class="desc">Kendi derslerimde ve atölyelerimde yorumlanabilir modellerin öğretim aracı olarak kullanılıyor ve öğrenci katkılarına açık.</p>
+              <p class="meta">Yumuşak karar ağaçları ve hiyerarşik uzman karışımları; scikit-learn uyumlu, 5&times;2cv F testi desteğiyle</p>
+              <p class="desc">Atölyelerimde yorumlanabilir modelleri anlatmak için kullanıyorum. Öğrenciler katkı verebiliyor.</p>
               <div class="links"><a href="https://pypi.org/project/neural-trees/" target="_blank" rel="noopener">PyPI</a><a href="https://github.com/cgrtml/neural-trees" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>
@@ -247,7 +220,7 @@
             <div>
               <p class="title">ML Playground</p>
               <p class="meta">Anlamlılık testli yan yana model karşılaştırma</p>
-              <p class="desc">scikit-learn, XGBoost, LightGBM, CatBoost, TabNet ve neural-trees'i aynı bölme üzerinde karşılaştıran sınıf içi araç; 5&times;2cv testiyle öğrenci farkın gerçek olup olmadığını görüyor.</p>
+              <p class="desc">scikit-learn, XGBoost, LightGBM, CatBoost, TabNet ve neural-trees modellerini aynı bölme üzerinde karşılaştırıyor. Öğrenci farkın gerçek olup olmadığını 5&times;2cv testiyle görüyor.</p>
               <div class="links"><a href="https://cgrtml-neural-trees-app-s4xaiy.streamlit.app" target="_blank" rel="noopener">Canlı demo</a><a href="https://github.com/cgrtml/ml-playground" target="_blank" rel="noopener">GitHub</a></div>
             </div>
           </li>

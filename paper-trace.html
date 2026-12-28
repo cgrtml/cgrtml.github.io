@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TRACE: Towards Trustworthy Autonomous Robots · Cagri Temel</title>
-  <meta name="description" content="TRACE is a four-layer decision architecture that makes every autonomous action reconstructable from sensor evidence. IEEE SoutheastCon 2026, pp. 1-6. Summary, results, and citation." />
+  <meta name="description" content="TRACE links every action of a robot to the sensor evidence behind it. IEEE SoutheastCon 2026." />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="TRACE: Towards Trustworthy Autonomous Robots, An Explainable AI-Based Decision Framework" />
-  <meta property="og:description" content="A four-layer decision architecture that makes every autonomous action reconstructable from sensor evidence. IEEE SoutheastCon 2026." />
+  <meta property="og:title" content="TRACE: Towards Trustworthy Autonomous Robots · Cagri Temel" />
+  <meta property="og:description" content="TRACE links every action of a robot to the sensor evidence behind it. IEEE SoutheastCon 2026." />
   <meta property="og:url" content="https://cagritemel.com/paper-trace.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,12 +58,12 @@
     <section class="section">
       <div class="container">
         <p class="crumb"><a href="publications.html">Publications</a> / TRACE</p>
-        <h1>Towards Trustworthy Autonomous Robots: An Explainable AI-Based Decision Framework</h1>
-        <p class="lead">TRACE, a Transparent Reasoning Architecture for Credible Execution.</p>
+        <h1>Towards Trustworthy Autonomous Robots: An Explainable AI Based Decision Framework</h1>
+        <p class="lead">TRACE stands for Transparent Reasoning Architecture for Credible Execution.</p>
 
         <p class="paper-cite">
-          <span class="authors">C. Temel</span>, &ldquo;Towards Trustworthy Autonomous Robots: An Explainable AI-Based
-          Decision Framework,&rdquo; in <em>SoutheastCon 2026</em>, IEEE, Feb. 2026, pp. 1&ndash;6,
+          <span class="authors">C. Temel</span>, &ldquo;Towards Trustworthy Autonomous Robots: An Explainable AI Based
+          Decision Framework,&rdquo; in <em>SoutheastCon 2026</em>, IEEE, Feb. 2026, pp. 1 to 6,
           doi: 10.1109/SoutheastCon63549.2026.11476455. Accepted version on arXiv: arXiv:2609.02861.
         </p>
 
@@ -92,68 +92,39 @@
         </details>
 
         <h2 style="margin-top:44px;">The problem</h2>
-        <p class="desc">
-          A warehouse robot stops unexpectedly and a worker collides with it. Investigators want to know why the
-          robot chose that action. The network processed sensor data through millions of parameters to produce a
-          stop command, but the chain of evidence leading to that choice was never preserved, so the answer can
-          only be reconstructed speculatively. This gap has three practical consequences: incident investigation
-          becomes guesswork, safety certification under standards such as ISO&nbsp;13482 becomes difficult because
-          opaque systems cannot produce documented risk assessment, and the EU AI Act requirement that high-risk
-          systems keep logs enabling their functioning to be traced is one most deployed robotic systems cannot
-          satisfy.
-        </p>
+        <p class="desc">A warehouse robot stops without warning and a worker walks into it. The investigators want to know why the robot stopped. The network turned sensor data into a stop command through millions of parameters. Nobody kept the evidence that led to that choice. The answer can only be guessed. The same gap makes certification under ISO 13482 hard and leaves most robots unable to meet the logging duty of the EU AI Act for systems with high risk.</p>
 
         <h2 style="margin-top:36px;">The approach</h2>
-        <p class="desc">
-          Post-hoc explanation is the wrong shape for this problem. LIME and SHAP explain individual predictions
-          but cannot reconstruct the temporal sequence of decisions leading to an incident, and attention weights
-          are known to be an unreliable proxy for causal influence. TRACE therefore does not extract explanations
-          from an opaque model. It embeds the audit requirement into the decision architecture itself, so that
-          every action is already traceable through documented causal chains to specific sensor evidence. The
-          framework stays model-agnostic: CNNs, transformers, and future architectures can sit inside the layers
-          while auditability is preserved at the decision level.
-        </p>
+        <p class="desc">LIME and SHAP explain one prediction at a time. They cannot rebuild the sequence of decisions that led to an accident. Attention weights are not a reliable sign of cause either. TRACE does not try to extract an explanation from a closed model. It keeps the record while the decision is being made. Each action is linked to the sensor evidence behind it. Any network can sit inside the layers.</p>
         <div class="table-wrap">
         <table class="result-table">
           <thead><tr><th>Layer</th><th>Function</th><th>Explanation artifact</th></tr></thead>
           <tbody>
-            <tr><td>1. Semantic Perception</td><td>Sensor fusion into entity recognition, where each detected entity keeps explicit links to the sensor evidence supporting it</td><td>Evidence Aggregation Record</td></tr>
-            <tr><td>2. Belief Reasoning</td><td>Scene graph into probabilistic state estimation</td><td>Causal graph</td></tr>
-            <tr><td>3. Action Synthesis</td><td>Constraint-aware planning and decision selection, documenting why an action was chosen over the alternatives</td><td>Counterfactual Decision Tree</td></tr>
-            <tr><td>4. Execution Verification</td><td>Command issue with compliance monitoring</td><td>Audit trace</td></tr>
+            <tr><td>1. Semantic Perception</td><td>Sensors to objects. Each detected object keeps links to the sensor evidence for it</td><td>Evidence Aggregation Record</td></tr>
+            <tr><td>2. Belief Reasoning</td><td>Scene graph to a probabilistic estimate of the state</td><td>Causal graph</td></tr>
+            <tr><td>3. Action Synthesis</td><td>Planning under constraints. Records why this action was chosen over the others</td><td>Counterfactual Decision Tree</td></tr>
+            <tr><td>4. Execution Verification</td><td>Sends the command and watches whether it is followed</td><td>Audit trace</td></tr>
           </tbody>
         </table>
         </div>
-        <p class="desc">
-          The artifacts combine into a Trust Composite Score in [0,&nbsp;1]. Counterfactual Decision Trees are the
-          contribution that makes &ldquo;what if&rdquo; analysis possible during incident review, which is what an
-          investigator actually needs and what feature attribution cannot give.
-        </p>
+        <p class="desc">These records combine into a trust score between 0 and 1. The counterfactual decision trees let an investigator ask what the robot would have done in a different situation.</p>
 
         <h2 style="margin-top:36px;">Metrics</h2>
-        <p class="desc">The framework was evaluated in simulation on warehouse robot navigation. The paper defines three auditability metrics.</p>
+        <p class="desc">The framework was evaluated in simulation on warehouse robot navigation. The paper defines three metrics.</p>
         <div class="table-wrap">
         <table class="result-table">
           <thead><tr><th>Metric</th><th>What it measures</th></tr></thead>
           <tbody>
-            <tr><td>Evidence Traceability</td><td>Sensor-to-decision linkage</td></tr>
-            <tr><td>Temporal Continuity</td><td>Audit trail completeness</td></tr>
-            <tr><td>Decision Reconstructability</td><td>Post-hoc analysis capability</td></tr>
+            <tr><td>Evidence Traceability</td><td>How well a decision links back to sensors</td></tr>
+            <tr><td>Temporal Continuity</td><td>How complete the record is over time</td></tr>
+            <tr><td>Decision Reconstructability</td><td>How well the decision can be rebuilt afterwards</td></tr>
           </tbody>
         </table>
         </div>
-        <p class="desc">
-          The three metrics are themselves part of the contribution: they define what it means for a decision to
-          be reconstructable by an independent investigator, which is a property the explainable-AI literature
-          usually leaves informal.
-        </p>
+        <p class="desc">With these metrics an outside engineer can say how far a decision can be reconstructed. Papers on explainable AI usually leave this undefined.</p>
 
-        <h2 style="margin-top:36px;">Related work of mine</h2>
-        <p class="desc">
-          TRACE covers auditability after the fact. <a href="paper-ct-safr.html">CT-SAFR</a> covers verification
-          before the act, for robots whose plans come from a language model. Together they are the two halves of
-          the same commitment: an autonomous action should be checkable in advance and reconstructable afterwards.
-        </p>
+        <h2 style="margin-top:36px;">Related work</h2>
+        <p class="desc">TRACE is about what happens after an action. <a href="paper-ct-safr.html">CT-SAFR</a> is about the check before it, for robots that get their plans from a language model.</p>
 
         <div class="btn-row" style="margin-top:30px;">
           <a href="publications.html" class="btn btn-ghost">&larr; All publications</a>

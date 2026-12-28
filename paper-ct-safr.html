@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CT-SAFR: Safe and Interpretable Chain-of-Thought Reasoning for Autonomous Robots · Cagri Temel</title>
-  <meta name="description" content="CT-SAFR is a four-layer verification framework that checks Chain-of-Thought reasoning before an autonomous robot acts. IEEE CAI 2026, pp. 598-603. Summary, results, and citation." />
+  <title>CT-SAFR: Safe and Interpretable Chain of Thought Reasoning for Autonomous Robots · Cagri Temel</title>
+  <meta name="description" content="CT-SAFR checks the reasoning of a language model in four layers before a robot acts on it. IEEE CAI 2026." />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="CT-SAFR: Safe and Interpretable Chain-of-Thought Reasoning for Autonomous Robots" />
-  <meta property="og:description" content="A four-layer verification framework for Chain-of-Thought reasoning in autonomous robots. IEEE CAI 2026." />
+  <meta property="og:title" content="CT-SAFR: Safe and Interpretable Chain of Thought Reasoning for Autonomous Robots · Cagri Temel" />
+  <meta property="og:description" content="CT-SAFR checks the reasoning of a language model in four layers before a robot acts on it. IEEE CAI 2026." />
   <meta property="og:url" content="https://cagritemel.com/paper-ct-safr.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,13 +58,13 @@
     <section class="section">
       <div class="container">
         <p class="crumb"><a href="publications.html">Publications</a> / CT-SAFR</p>
-        <h1>CT-SAFR: Safe and Interpretable Chain-of-Thought Reasoning for Autonomous Robots</h1>
-        <p class="lead">A multi-layered verification framework for trustworthy AI-driven robotic decision making.</p>
+        <h1>CT-SAFR: Safe and Interpretable Chain of Thought Reasoning for Autonomous Robots</h1>
+        <p class="lead">Four layers of checks between the plan of a language model and the robot that would act on it.</p>
 
         <p class="paper-cite">
-          <span class="authors">C. Temel</span>, &ldquo;CT-SAFR: Safe and Interpretable Chain-of-Thought Reasoning for
-          Autonomous Robots: A Multi-Layered Verification Framework for Trustworthy AI-Driven Robotic Decision
-          Making,&rdquo; in <em>2026 IEEE Conference on Artificial Intelligence (CAI)</em>, IEEE, May 2026, pp. 598&ndash;603,
+          <span class="authors">C. Temel</span>, &ldquo;CT-SAFR: Safe and Interpretable Chain of Thought Reasoning for
+          Autonomous Robots: A Multi Layered Verification Framework for Trustworthy AI Driven Robotic Decision
+          Making,&rdquo; in <em>2026 IEEE Conference on Artificial Intelligence (CAI)</em>, IEEE, May 2026, pp. 598 to 603,
           doi: 10.1109/CAI68641.2026.11536646. Accepted version on arXiv: arXiv:2609.09692.
         </p>
 
@@ -95,52 +95,28 @@
         </details>
 
         <h2 style="margin-top:44px;">The problem</h2>
-        <p class="desc">
-          Chain-of-Thought prompting lets a language model plan a robot task in explicit steps, and those steps
-          look like an explanation of what the model is doing. Recent work shows they often are not. Reasoning
-          models verbalize their actual decision process only 25 to 39% of the time, and faithfulness degrades by
-          a further 44% on harder tasks, exactly the tasks where a robot most needs oversight. A robot that acts
-          on an unfaithful reasoning chain can damage equipment, the environment, or a person, and current
-          verification methods do not catch this failure mode.
-        </p>
+        <p class="desc">A language model can plan a robot task in written steps. The steps look like an explanation of what the model is doing. Recent work shows they often are not. Reasoning models state their real decision process only 25 to 39% of the time. On harder tasks this drops by a further 44%. Those are the tasks where a robot most needs oversight. A robot that acts on a false reasoning chain can damage equipment or hurt a person.</p>
 
         <h2 style="margin-top:36px;">The approach</h2>
-        <p class="desc">
-          CT-SAFR treats a reasoning chain as an artifact to be checked rather than an explanation to be trusted.
-          It assumes no single technique can guarantee safety, so four independent layers run in sequence and any
-          one of them can send the robot to a fallback mode: conservative operation, reduced autonomy, a safe-state
-          transition, or human escalation.
-        </p>
+        <p class="desc">CT-SAFR does not trust the reasoning chain. It checks it. No single technique can guarantee safety, which is why four independent layers run one after another. Any of them can stop the plan and send the robot to a fallback. The fallback can be slower operation, less autonomy, a safe stop or a human.</p>
         <div class="table-wrap">
         <table class="result-table">
           <thead><tr><th>Layer</th><th>What it checks</th></tr></thead>
           <tbody>
-            <tr><td>1. Structural verification</td><td>Logical coherence independent of meaning: circular dependencies, unsupported assertions, broken entailment, malformed reasoning</td></tr>
-            <tr><td>2. Physical constraint validation</td><td>Joint limits, velocities, accelerations, collision boundaries, force thresholds, operational envelopes, checked outside the language model so a persuasive but wrong chain cannot cross it</td></tr>
-            <tr><td>3. Semantic consistency</td><td>Self-consistency decoding over k&nbsp;=&nbsp;5 sampled reasoning paths; agreement above 80% executes, 50 to 80% triggers conservative behavior, below 50% escalates to a human</td></tr>
-            <tr><td>4. Interpretability interface</td><td>Decision visualization, confidence reporting, and an audit log for the human operator</td></tr>
+            <tr><td>1. Structural verification</td><td>Logic only. Circular dependencies, claims without support, broken steps and malformed reasoning</td></tr>
+            <tr><td>2. Physical constraint validation</td><td>Joint limits, speeds, accelerations, collision boundaries and force limits. These are checked outside the language model</td></tr>
+            <tr><td>3. Semantic consistency</td><td>Five reasoning paths are sampled and compared. Agreement above 80% runs, 50 to 80% runs with caution and below 50% goes to a human</td></tr>
+            <tr><td>4. Interpretability interface</td><td>A view of the decision, a confidence report and an audit log for the operator</td></tr>
           </tbody>
         </table>
         </div>
-        <p class="desc">
-          The design point worth noting is layer 2. It is deliberately independent of the reasoning process, which
-          means physical safety does not depend on the reasoning chain being faithful at all. That is how the
-          framework addresses the faithfulness problem without needing to solve it.
-        </p>
+        <p class="desc">Layer 2 matters most to me. It does not depend on the reasoning at all. Physical safety holds even when the explanation of the model is false.</p>
 
         <h2 style="margin-top:36px;">Evaluation</h2>
-        <p class="desc">
-          The framework was evaluated in simulation. The full evaluation and its limits are in the paper.
-        </p>
+        <p class="desc">The framework was evaluated in simulation. The evaluation and its limits are in the paper.</p>
 
-        <h2 style="margin-top:36px;">Related work of mine</h2>
-        <p class="desc">
-          CT-SAFR adapts verification techniques from
-          <a href="https://github.com/cgrtml/cognitest-framework" target="_blank" rel="noopener">CogniTest</a>, my
-          earlier multi-layered verification framework for LLM-assisted software testing, and applies them under
-          the physical grounding and real-time constraints of robotics. The auditability side of the same problem
-          is treated in <a href="paper-trace.html">TRACE</a>.
-        </p>
+        <h2 style="margin-top:36px;">Related work</h2>
+        <p class="desc">Some of the checks come from <a href="https://github.com/cgrtml/cognitest-framework" target="_blank" rel="noopener">CogniTest</a>, my earlier framework for software testing with language models. The record keeping side of the problem is in <a href="paper-trace.html">TRACE</a>.</p>
 
         <div class="btn-row" style="margin-top:30px;">
           <a href="publications.html" class="btn btn-ghost">&larr; All publications</a>

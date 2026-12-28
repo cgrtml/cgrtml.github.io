@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TRACE: Güvenilir Otonom Robotlara Doğru · Cagri Temel</title>
-  <meta name="description" content="TRACE, her otonom eylemi sensör kanıtından yeniden kurulabilir kılan dört katmanlı karar mimarisi. IEEE SoutheastCon 2026, s. 1-6. Özet, sonuçlar ve künye." />
+  <meta name="description" content="TRACE robotun her eylemini arkasındaki sensör kanıtına bağlar. IEEE SoutheastCon 2026." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
@@ -39,11 +39,11 @@
       <div class="container">
         <p class="crumb"><a href="publications.html">Yayınlar</a> / TRACE</p>
         <h1>Güvenilir Otonom Robotlara Doğru: Açıklanabilir Yapay Zeka Tabanlı Bir Karar Çerçevesi</h1>
-        <p class="lead">TRACE, Transparent Reasoning Architecture for Credible Execution.</p>
+        <p class="lead">TRACE, Transparent Reasoning Architecture for Credible Execution adının kısaltması.</p>
 
         <p class="paper-cite">
-          <span class="authors">C. Temel</span>, &ldquo;Towards Trustworthy Autonomous Robots: An Explainable AI-Based
-          Decision Framework,&rdquo; <em>SoutheastCon 2026</em>, IEEE, Şubat 2026, s. 1&ndash;6,
+          <span class="authors">C. Temel</span>, &ldquo;Towards Trustworthy Autonomous Robots: An Explainable AI Based
+          Decision Framework,&rdquo; <em>SoutheastCon 2026</em>, IEEE, Şubat 2026, s. 1 ile 6,
           doi: 10.1109/SoutheastCon63549.2026.11476455. Kabul edilen sürüm arXiv'de: arXiv:2609.02861.
         </p>
 
@@ -72,67 +72,39 @@
         </details>
 
         <h2 style="margin-top:44px;">Problem</h2>
-        <p class="desc">
-          Bir depo robotu beklenmedik şekilde duruyor ve bir çalışan ona çarpıyor. Müfettişler robotun o eylemi
-          neden seçtiğini bilmek istiyor. Ağ, sensör verisini milyonlarca parametreden geçirip bir dur komutu
-          üretti, ama o karara götüren kanıt zinciri hiç saklanmadı; dolayısıyla cevap ancak tahminle
-          kurulabiliyor. Bu boşluğun üç pratik sonucu var: olay incelemesi tahmine dönüşüyor, ISO&nbsp;13482 gibi
-          standartlar altında güvenlik sertifikasyonu zorlaşıyor çünkü opak sistemler belgelenmiş risk
-          değerlendirmesi üretemiyor ve EU AI Act'in yüksek riskli sistemler için istediği "işleyişin izlenmesini
-          sağlayan kayıt" şartı sahadaki çoğu robotik sistemin karşılayamadığı bir şart.
-        </p>
+        <p class="desc">Bir depo robotu birden duruyor ve bir çalışan ona çarpıyor. Müfettişler robotun neden durduğunu bilmek istiyor. Ağ, sensör verisini milyonlarca parametreden geçirip bir dur komutu üretti. Bu karara götüren kanıtı kimse saklamadı. Cevap ancak tahmin edilebilir. Aynı boşluk ISO&nbsp;13482 altında sertifikasyonu zorlaştırıyor. Robotların çoğu EU AI Act'in yüksek riskli sistemlerden istediği kayıt şartını da bu yüzden karşılayamıyor.</p>
 
         <h2 style="margin-top:36px;">Yaklaşım</h2>
-        <p class="desc">
-          Sonradan açıklama (post-hoc) bu problem için yanlış biçim. LIME ve SHAP tek tek tahminleri açıklıyor ama
-          bir olaya götüren zamansal karar dizisini yeniden kuramıyor; dikkat ağırlıklarının da nedensel etkinin
-          güvenilir bir göstergesi olmadığı biliniyor. TRACE bu yüzden opak bir modelden açıklama çıkarmaya
-          çalışmıyor. Denetim gereksinimini doğrudan karar mimarisinin içine gömüyor; böylece her eylem zaten
-          belgelenmiş nedensel zincirlerle belirli sensör kanıtına kadar izlenebilir oluyor. Çerçeve modelden
-          bağımsız kalıyor: CNN'ler, transformerlar ve gelecekteki mimariler katmanların içinde durabiliyor,
-          denetlenebilirlik karar seviyesinde korunuyor.
-        </p>
+        <p class="desc">LIME ve SHAP tahminleri tek tek açıklar. Bir kazaya götüren karar dizisini yeniden kuramaz. Dikkat ağırlıkları da nedenin güvenilir bir göstergesi değildir. TRACE kapalı bir modelden açıklama çıkarmaya çalışmaz. Kaydı karar verilirken tutar. Her eylem arkasındaki sensör kanıtına bağlanır. Katmanların içine herhangi bir ağ konabilir.</p>
         <div class="table-wrap">
         <table class="result-table">
           <thead><tr><th>Katman</th><th>İşlev</th><th>Açıklama artefaktı</th></tr></thead>
           <tbody>
-            <tr><td>1. Anlamsal Algı</td><td>Sensör füzyonundan varlık tanımaya; her varlık, kendisini destekleyen sensör kanıtına açık bağlar tutuyor</td><td>Kanıt Toplama Kaydı</td></tr>
-            <tr><td>2. İnanç Akıl Yürütme</td><td>Sahne grafiğinden olasılıksal durum kestirimine</td><td>Nedensel grafik</td></tr>
-            <tr><td>3. Eylem Sentezi</td><td>Kısıt farkındalıklı planlama ve karar seçimi; bir eylemin alternatiflerine karşı neden seçildiğini belgeliyor</td><td>Karşıolgusal Karar Ağacı</td></tr>
-            <tr><td>4. Yürütme Doğrulama</td><td>Komut çıkışı ve uyum izleme</td><td>Denetim izi</td></tr>
+            <tr><td>1. Anlamsal Algı</td><td>Sensörden nesneye. Algılanan her nesne kendi sensör kanıtına bağlı kalır</td><td>Kanıt Toplama Kaydı</td></tr>
+            <tr><td>2. İnanç Akıl Yürütme</td><td>Sahne grafiğinden durumun olasılıksal kestirimine</td><td>Nedensel grafik</td></tr>
+            <tr><td>3. Eylem Sentezi</td><td>Kısıtlar altında planlama. Bu eylemin diğerlerine karşı neden seçildiğini kaydeder</td><td>Karşıolgusal Karar Ağacı</td></tr>
+            <tr><td>4. Yürütme Doğrulama</td><td>Komutu gönderir ve uygulanıp uygulanmadığını izler</td><td>Denetim izi</td></tr>
           </tbody>
         </table>
         </div>
-        <p class="desc">
-          Artefaktlar [0,&nbsp;1] aralığında bir Güven Bileşik Skoru'nda birleşiyor. Karşıolgusal Karar Ağaçları,
-          olay incelemesinde "ya şöyle olsaydı" analizini mümkün kılan katkı; müfettişin gerçekten ihtiyaç duyduğu
-          da bu ve öznitelik ataması bunu veremiyor.
-        </p>
+        <p class="desc">Bu kayıtlar 0 ile 1 arasında bir güven skorunda birleşir. Karşıolgusal karar ağaçları sayesinde müfettiş, robotun farklı bir durumda ne yapacağını sorabilir.</p>
 
         <h2 style="margin-top:36px;">Metrikler</h2>
-        <p class="desc">Çerçeve depo robotu navigasyonunda simülasyonla değerlendirildi. Makale üç denetlenebilirlik metriği tanımlıyor.</p>
+        <p class="desc">Çerçeve depo robotu navigasyonunda simülasyonla değerlendirildi. Makale üç metrik tanımlıyor.</p>
         <div class="table-wrap">
         <table class="result-table">
           <thead><tr><th>Metrik</th><th>Ne ölçüyor</th></tr></thead>
           <tbody>
-            <tr><td>Kanıt İzlenebilirliği</td><td>Sensörden karara bağ</td></tr>
-            <tr><td>Zamansal Süreklilik</td><td>Denetim izinin eksiksizliği</td></tr>
-            <tr><td>Karar Yeniden Kurulabilirliği</td><td>Sonradan analiz kabiliyeti</td></tr>
+            <tr><td>Kanıt İzlenebilirliği</td><td>Kararın sensörlere ne kadar iyi bağlandığı</td></tr>
+            <tr><td>Zamansal Süreklilik</td><td>Kaydın zaman içinde ne kadar eksiksiz olduğu</td></tr>
+            <tr><td>Karar Yeniden Kurulabilirliği</td><td>Kararın sonradan ne kadar iyi kurulabildiği</td></tr>
           </tbody>
         </table>
         </div>
-        <p class="desc">
-          Üç metrik katkının kendisinin parçası: bir kararın bağımsız bir müfettiş tarafından yeniden
-          kurulabilir olmasının ne demek olduğunu tanımlıyorlar. Açıklanabilir yapay zeka yazını bunu genellikle
-          gayriresmî bırakıyor.
-        </p>
+        <p class="desc">Bu metriklerle dışarıdan bir mühendis bir kararın ne kadar yeniden kurulabildiğini söyleyebilir. Açıklanabilir yapay zeka makaleleri bunu çoğunlukla tanımsız bırakıyor.</p>
 
-        <h2 style="margin-top:36px;">Bağlantılı kendi çalışmam</h2>
-        <p class="desc">
-          TRACE, olaydan sonraki denetlenebilirliği kapsıyor. <a href="paper-ct-safr.html">CT-SAFR</a> ise planı bir
-          dil modelinden gelen robotlar için eylemden önceki doğrulamayı. İkisi aynı taahhüdün iki yarısı: otonom
-          bir eylem önceden denetlenebilir, sonradan yeniden kurulabilir olmalı.
-        </p>
+        <h2 style="margin-top:36px;">İlgili çalışmalar</h2>
+        <p class="desc">TRACE eylemden sonrasıyla ilgilenir. <a href="paper-ct-safr.html">CT-SAFR</a> ise planını bir dil modelinden alan robotlarda eylemden önceki denetimle.</p>
 
         <div class="btn-row" style="margin-top:30px;">
           <a href="publications.html" class="btn btn-ghost">&larr; Tüm yayınlar</a>

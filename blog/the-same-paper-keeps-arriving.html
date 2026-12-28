@@ -38,12 +38,12 @@
         <h1 style="margin-bottom:.4em;">I Reviewed for Five Conferences This Year. The Same Paper Keeps Arriving.</h1>
 
         <p>This week I accepted an invitation to join the program committee of IEEE BigData 2026,
-        in Phoenix this December. That makes six venues in a year: AIES, SMC, CAI, ECCE, SciPy,
+        in Phoenix this December. That makes six venues in a year: AIES, SMC, CAI, ECCE, SciPy
         and now BigData.</p>
 
         <p>One boundary before anything else. Nothing here describes a submission I reviewed.
         Review is confidential and it stays that way. Every number below comes from my own work,
-        which I published, and then had to correct in public two days later.</p>
+        which I published and then had to correct in public two days later.</p>
 
         <p>That is the honest reason I can write this post. The paper I keep declining is one
         I wrote myself.</p>
@@ -56,7 +56,7 @@
         you did not make.</em></p>
 
         <p>Authors expect the first complaint and prepare for it. They arrive with more baselines,
-        more datasets, more ablations. The second complaint is not answered by any of that, and
+        more datasets, more ablations. The second complaint is not answered by any of that and
         that is the one that decides the score.</p>
 
         <p>A weak paper and an unfalsifiable paper look identical from the outside. Both report
@@ -64,25 +64,25 @@
 
         <h2>I did this to myself for four months</h2>
 
-        <p>I built a wheel-slip detector for a ROS 2 robot. It reached 0.869 accuracy and cut
-        position error by 72 percent. That is a publishable-looking abstract, and I believed it.</p>
+        <p>I built a wheel slip detector for a ROS 2 robot. It reached 0.869 accuracy and cut
+        position error by 72 percent. That is a publishable looking abstract and I believed it.</p>
 
         <p>The first crack was a control arm. A robot driving slower with no detector at all did
         better than my detector. Then a sharper measurement explained why: wheel encoders and an
         IMU cannot distinguish a robot stuck with its wheels spinning from a robot driving
         normally. Balanced accuracy 0.552, against 0.500 for a coin.</p>
 
-        <p>That was already a real finding, and I published it. Two days later I found the actual
-        result, and it invalidated the study that produced it.</p>
+        <p>That was already a real finding and I published it. Two days later I found the actual
+        result and it invalidated the study that produced it.</p>
 
         <p>The robot had never been level. It was resting on its front bottom edge, pitched forward
-        at 13.30 degrees, in every run I had ever done. Three independent channels agreed, and none
+        at 13.30 degrees, in every run I had ever done. Three independent channels agreed and none
         is derived from the others:</p>
 
         <div class="table-wrap">
         <table class="result-table">
           <tr><th>Channel</th><th>Reading</th></tr>
-          <tr><td>Ground-truth pose from the simulator</td><td>pitch +13.30&deg;</td></tr>
+          <tr><td>Ground truth pose from the simulator</td><td>pitch +13.30&deg;</td></tr>
           <tr><td>IMU orientation</td><td>pitch +13.30&deg;</td></tr>
           <tr><td>IMU accelerometer, x axis</td><td>&minus;2.25 m/s&sup2;, which is &minus;g&nbsp;sin(13.3&deg;)</td></tr>
         </table>
@@ -110,9 +110,9 @@
 
         <p>This is the part I now carry into every review.</p>
 
-        <p>My controls were not sloppy. Constant-speed baselines. Leave-one-terrain-out. A
-        trade-off curve. A dominance test against measured arms rather than interpolated ones.
-        Every one of them was run correctly, and not one of them could have caught this.</p>
+        <p>My controls were not sloppy. Constant speed baselines. Leave one terrain out. A
+        tradeoff curve. A dominance test against measured arms rather than interpolated ones.
+        Every one of them was run correctly and not one of them could have caught this.</p>
 
         <p>An ablation compares two arms against each other. Both of my arms ran on the same rig.
         When the fault lives in the substrate that every arm shares, comparisons between arms are
@@ -124,27 +124,27 @@
         they all stand on.</p>
 
         <p>And the tell was in my own repository the whole time. The contact sensor reported
-        "touching" in every single run, and I had written a comment attributing that to sensor
+        "touching" in every single run and I had written a comment attributing that to sensor
         semantics. The body was touching the ground. The sensor was reporting correctly. I had
         explained away my only direct evidence.</p>
 
         <h2>What I look for now</h2>
 
-        <p>Five questions. I ask all of them, in this order, and the first one carries most of the
+        <p>Five questions. I ask all of them, in this order and the first one carries most of the
         weight.</p>
 
         <p><strong>What measurement, if it had come back differently, would have killed this
         result?</strong> If the paper contains no such measurement, the result is not supported,
         it is merely reported. Strong papers name this themselves. Most do not.</p>
 
-        <p><strong>Which numbers were measured, and which were interpolated?</strong> A curve drawn
+        <p><strong>Which numbers were measured and which were interpolated?</strong> A curve drawn
         through four measured points and a curve drawn through four assumed ones look the same in
         print. Only one of them is evidence.</p>
 
         <p><strong>Is there a condition where the proposed method should fail? Was it run?</strong>
-        A method that wins everywhere has usually not been tested where it loses. My high-friction
+        A method that wins everywhere has usually not been tested where it loses. My high friction
         ramp exists for exactly this reason: if the robot cannot climb that either, the problem is
-        torque, not slip, and nothing can be reported at all.</p>
+        torque, not slip and nothing can be reported at all.</p>
 
         <p><strong>What did the apparatus itself report?</strong> Not the model, the rig. Sensor
         health, orientation, dropped frames, the fields nobody plots. My whole correction came out
@@ -152,12 +152,12 @@
 
         <p><strong>Does the paper survive its own limitations section?</strong> Sometimes a paper
         lists a limitation that, taken seriously, removes the contribution. Authors write these
-        sections last and honestly, and then do not reread the claims above them.</p>
+        sections last and honestly and then do not reread the claims above them.</p>
 
         <h2>If you are submitting</h2>
 
         <p>Hand the reviewer the shot that could kill your paper, then show that it missed. Name the
-        condition under which your method should break, run it, and report what happened. A paper
+        condition under which your method should break, run it and report what happened. A paper
         that does this is much harder to reject than one that reports only wins, because it has
         already done the reviewer's job in public.</p>
 
@@ -166,12 +166,12 @@
         and one who can. Only the second kind can argue for you.</p>
 
         <p>I did not catch mine for four months. My controls were correct, I ran the experiments
-        myself, and I still published a result that the apparatus had manufactured. That is not a
-        failure of care, and I do not think reviewing is about catching people who were careless.
+        myself and I still published a result that the apparatus had manufactured. That is not a
+        failure of care and I do not think reviewing is about catching people who were careless.
         It is about asking the one question the author was too close to ask.</p>
 
         <p style="margin-top:26px;"><a href="rig-fault-tipping-robot.html">The full correction,
-        with the ramp experiments that recovered the study</a>, and
+        with the ramp experiments that recovered the study</a> and
         <a href="slip-detector-observability.html">the original post it corrects</a>.</p>
         <div class="giscus" style="margin-top:40px;"></div>
         <script src="https://giscus.app/client.js"

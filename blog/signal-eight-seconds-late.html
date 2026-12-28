@@ -36,7 +36,7 @@
     <article class="section">
       <div class="container prose" style="max-width:720px;">
         <p class="meta" style="color:var(--muted);font-style:italic;margin-bottom:6px;">August 27, 2026</p>
-        <h1 style="margin-bottom:.4em;">Can My Robot Tell What Ground It Is On? I Measured It, and the Answer Came Eight Seconds Late</h1>
+        <h1 style="margin-bottom:.4em;">Can My Robot Tell What Ground It Is On? I Measured It and the Answer Came Eight Seconds Late</h1>
 
         <p>A week ago I wrote that my slip detector could not tell a robot stuck with its wheels
         spinning from a robot driving normally. A reasonable proposal came out of that failure:
@@ -54,16 +54,16 @@
         <p>My old label was called <code>is_slipping</code> and it answered the question "am I
         losing traction right now". That is an <strong>event</strong> and it lasts a moment. The
         question "which surface am I on" is a <strong>state</strong> and it holds for four
-        metres. One label cannot serve both questions, and I had been using the event label to
+        metres. One label cannot serve both questions and I had been using the event label to
         study the state.</p>
 
-        <p>So I changed the experiment. Every sample now records the robot's ground-truth
-        position, and the label comes from whether that position falls inside the patch. The
-        script reads the patch boundaries out of the world file rather than me typing them in,
+        <p>So I changed the experiment. Every sample now records the robot's ground truth
+        position and the label comes from whether that position falls inside the patch. The
+        script reads the patch boundaries out of the world file rather than me typing them in
         so if the world changes the label follows.</p>
 
         <p>While setting that up I noticed something convenient. The worlds were already what I
-        needed: grippy ground, a four-metre low-friction patch between 2.5 and 6.5 metres, then
+        needed: grippy ground, a four metre low friction patch between 2.5 and 6.5 metres, then
         grip again. Every run already crosses both surfaces. I did not need to build a new world,
         I needed to read the one I had properly.</p>
 
@@ -93,7 +93,7 @@
         <h2>Test One: What Does the Model Do on Ground It Has Never Seen?</h2>
 
         <p>The method is simple. Leave one terrain out, train on the other three, test on the
-        fourth, so the model never sees the friction value it is asked about. The yardstick is
+        fourth so the model never sees the friction value it is asked about. The yardstick is
         the majority baseline, which is the strategy of giving the same answer every time without
         looking at a single sensor.</p>
 
@@ -111,7 +111,7 @@
 
         <p>The first two rows are bad. On the slippery worlds the model finished 26 and 30 points
         below a strategy that answers "slippery" every time without consulting a sensor. In the
-        bottom two rows the majority is already 1.000, so any gain there is structurally at most
+        bottom two rows the majority is already 1.000 so any gain there is structurally at most
         zero and those rows carry no information about the failure. The result is the first two
         rows.</p>
 
@@ -120,7 +120,7 @@
         <p>At this point there are three possible diagnoses and each one costs a different month
         of work. The model family could be wrong, the training data could be too small, or the
         information could simply not be in the sensors. There is a cheap test that separates
-        them, and I call it the ceiling test. Train the model on data that includes the test
+        them and I call it the ceiling test. Train the model on data that includes the test
         terrain and read the score. That number is the best this feature set could reach if
         transfer were free.</p>
 
@@ -148,11 +148,11 @@
         <h2>Test Three: When Does the Answer Arrive?</h2>
 
         <p>A slow signal is not a problem in an offline classifier. But this model is supposed to
-        drive a policy, and the policy has to decide while the robot is still on the patch. The
-        arithmetic is this: the patch is four metres, the commanded speed is 0.4&nbsp;m/s, so a
+        drive a policy and the policy has to decide while the robot is still on the patch. The
+        arithmetic is this: the patch is four metres, the commanded speed is 0.4&nbsp;m/s so a
         clean crossing takes about ten seconds.</p>
 
-        <p>The table below is the five-second window model on unseen terrain, after smoothing and
+        <p>The table below is the five second window model on unseen terrain, after smoothing and
         hysteresis, which is the form a policy would actually consume.</p>
 
         <div class="table-wrap">
@@ -171,20 +171,20 @@
         13.2 seconds, longer than the crossing itself.</p>
 
         <p>The 51 percent coverage is not as good as it looks, for two reasons. It averages two
-        command profiles, 30 percent on the continuous run and 71 percent on the stop-and-go one.
+        command profiles, 30 percent on the continuous run and 71 percent on the stop and go one.
         And the more annoying reason is that the run gets covered partly because the robot is
-        stuck there, so it spends far longer on the patch than a clean crossing would take. The
+        stuck there so it spends far longer on the patch than a clean crossing would take. The
         time the detector gets grows with how badly the robot is already failing, which is the
         opposite of what a controller wants.</p>
 
         <p>The delay is not a side effect of the smoothing either, because with raw features and
         no window at all I measured 8.0 seconds. Buying more coverage is not free: on the 0.20
-        world the same settings fire 28 percent of the time off the patch, so on perfectly grippy
+        world the same settings fire 28 percent of the time off the patch so on perfectly grippy
         ground the robot would crawl for no reason a quarter of the way through.</p>
 
         <h2>So Why Is the Fast Part Missing?</h2>
 
-        <p>The reason sits in the feature definitions. The features are derivative-based, most of
+        <p>The reason sits in the feature definitions. The features are derivative based, most of
         them the residual between wheel acceleration and body acceleration. Look at the two
         states:</p>
 
@@ -202,20 +202,20 @@
 
         <p>A robot stuck at constant wheel speed has zero acceleration everywhere. A robot
         cruising at constant speed also has zero acceleration everywhere. The best of the thirteen
-        features has an effect size of 0.56, which counts as weak, and separates the two states at
+        features has an effect size of 0.56, which counts as weak and separates the two states at
         0.552 balanced accuracy. A coin gets 0.500.</p>
 
         <p>This also explains why slip detection appeared to work in the first place. It was
         catching the transient at the <em>edge</em> of the patch, the moment traction changed.
-        Transitions are observable, states are not, and the policy needs the state in the first
+        Transitions are observable, states are not and the policy needs the state in the first
         second.</p>
 
         <h2>A Warning: All of This Was Measured on a Faulty Rig</h2>
 
         <p>Two days after this measurement I found that my robot had been driving nose down at
-        13.3 degrees for the whole study, dragging the front edge of its chassis, and that the
+        13.3 degrees for the whole study, dragging the front edge of its chassis and that the
         dragging was producing the slip I thought I was studying. Everything above was measured on
-        that rig, and the section it lives in is marked invalid in my results file. Rather than
+        that rig and the section it lives in is marked invalid in my results file. Rather than
         quietly reusing the numbers, here is what survives and what does not.</p>
 
         <p><strong>What survives:</strong> the structural argument does not depend on the
@@ -223,11 +223,11 @@
         the robot does not change it.</p>
 
         <p><strong>What does not survive:</strong> the numbers. The 0.552, the 8.3 seconds, the
-        ceiling curve. All measured on a tilted robot, and none of it can be quoted for a level
+        ceiling curve. All measured on a tilted robot and none of it can be quoted for a level
         one until it is run again.</p>
 
-        <p><strong>One neighbouring result has been re-measured:</strong> on the corrected rig, on
-        a two-degree ramp at 0.02 friction, the EKF removes 0.009 metres of 6.852 metres of
+        <p><strong>One neighbouring result has been measured again:</strong> on the corrected rig, on
+        a two degree ramp at 0.02 friction, the EKF removes 0.009 metres of 6.852 metres of
         odometry error, about a tenth of a percent. Before the fix the same comparison was 13
         millimetres out of 4.11 metres, three tenths of a percent. Different apparatus, same
         answer: fusing wheel odometry with an IMU does not repair slip error, because neither
@@ -235,7 +235,7 @@
 
         <p><strong>What is queued:</strong> repeating the observability test on the ramp. I expect
         a different answer there, which is the reason to run it. On a slope, the gravity component
-        in the accelerometer and the wheel-versus-body mismatch move together, and that coupling
+        in the accelerometer and the wheel versus body mismatch move together and that coupling
         is exactly what flat ground did not offer.</p>
 
         <h2>The Three Tests I Now Run Before Blaming the Model</h2>
@@ -244,23 +244,23 @@
         score. If the ceiling sits at the majority baseline, the information is not in the
         sensors. No architecture will put it there and you need to add a sensor.</p>
 
-        <p><strong>2. The transfer test.</strong> If the ceiling is high but held-out performance
+        <p><strong>2. The transfer test.</strong> If the ceiling is high but held out performance
         is negative, the problem is transfer. Collecting more terrains or looking for better
         invariances is then worth a month.</p>
 
-        <p><strong>3. The decision-time test.</strong> This is the one I did not have, and it is
+        <p><strong>3. The decision time test.</strong> This is the one I did not have and it is
         the one that ended this phase. Accuracy is computed over a whole run, while a controller
         consumes the answer at a single instant. The question to ask is when the answer arrives
         relative to the window in which it is still worth having. A classifier that is right at
         second nine of a ten second crossing is not slightly worse than one that is right at
-        second one. It is useless in a different way, and more accuracy does not repair it.</p>
+        second one. It is useless in a different way and more accuracy does not repair it.</p>
 
         <h2>Limits</h2>
 
-        <p>Simulation only, one differential-drive robot, one nominal speed of 0.4&nbsp;m/s, and
+        <p>Simulation only, one differential drive robot, one nominal speed of 0.4&nbsp;m/s and
         friction values chosen to make the effect measurable rather than realistic. Two command
         profiles per world. The observability claim is about this sensor set, wheel encoders and
-        an IMU, and says nothing about a robot carrying anything else. And the rig warning above
+        an IMU and says nothing about a robot carrying anything else. And the rig warning above
         applies to every number here.</p>
 
         <p>The code is in a private repository while a provisional patent application and a
